@@ -1,0 +1,629 @@
+\documentclass[Thesis]{subfiles}
+\usepackage{appendix}
+\usepackage{graphicx} % Required for inserting images
+\setlength{\jot}{-1ex}
+\renewcommand*\arraystretch{.8}
+
+\usepackage[toc,page]{appendix} 
+\usepackage{rotating}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref}
+\usepackage[round]{natbib}
+\usepackage[inline]{enumitem}   
+\usepackage[utf8]{inputenc}
+\usepackage[titletoc]{appendix}
+\usepackage{blindtext}
+\usepackage[pagewise]{lineno}
+\usepackage{setspace}
+\usepackage{tablefootnote}
+\doublespacing
+%\usepackage{wangyan}
+%\usepackage{cleveref}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{fourier} 
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{graphicx} % necessary for logos
+\renewcommand{\arraystretch}{1.7}
+\usepackage{lipsum} %you can delete this
+\usepackage{parskip} % for spacing
+\usepackage{geometry} % so that page 2> have 1" margins
+\usepackage{fancyhdr} % for fancy headers
+\usepackage{lastpage} 
+
+
+\makeatother
+\parindent=0pt
+\usepackage[colorlinks=true,linkcolor=red]{hyperref}%
+%\usepackage{natbib}
+%\usepackage{threeparttable}
+%\usepackage{fancyvrb}
+%\usepackage{url}
+%\usepackage{multirow}
+%\usepackage{etoolbox}
+%\usepackage[affil-it]{authblk}
+%\usepackage[english]{babel}
+%\usepackage{blindtext}
+
+\geometry{
+ a4paper,
+ total={170mm,257mm},
+ left=20mm,
+ top=20mm,
+ }
+\AtBeginEnvironment{bibliography}
+%\pagestyle{fancy}
+
+\begin{document}
+
+
+
+
+\begin{appendices}
+\chapter{Appendix A: Supplemental Information}
+
+\section{Details on Demographic Variables in FamiLinx}
+\begin{table}[H]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Country & Number of Births & Number of Deaths \\
+\midrule
+USA            & 2,479,761 & 2,122,063 \\
+UK             & 936,188   & 324,630 \\
+NORWAY         & 468,391   & 281,471 \\
+SWEDEN         & 359,999   & 222,005 \\
+NETHERLANDS    & 301,079   & 184,430 \\
+GERMANY        & 298,271   & 137,164 \\
+ESTONIA        & 267,137   & 121,194 \\
+CANADA         & 248,248   & 185,322 \\
+DENMARK        & 180,569   & 97,780 \\
+FRANCE         & 177,715   & 112,167 \\
+POLAND         & 112,382   & 58,575 \\
+FINLAND        & 111,272   & 73,401 \\
+AUSTRALIA      & 94,687    & 90,788 \\
+SPAIN          & 81,812    & 24,752 \\
+IRELAND        & 69,739    & 17,991 \\
+BELGIUM        & 67,638    & 46,338 \\
+INDIA          & 67,132    & 52,773 \\
+SWITZERLAND    & 55,116    & 17,388 \\
+SOUTH AFRICA   & 50,815    & 44,364 \\
+RUSSIA         & 49,605    & 24,145 \\
+ITALY          & 36,962    & 16,487 \\
+CZECH REPUBLIC & 24,237    & 13,971 \\
+NEW ZEALAND    & 20,368    & 23,738 \\
+ISRAEL         & 10,890    & 35,030 \\
+\bottomrule
+\end{tabular}
+\caption{Number of births and deaths by country}
+\end{table}
+
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrr}
+\toprule
+\textbf{Variable} & \textbf{Complete Sample} & \textbf{Analytical Sample} \\
+\midrule
+Sample Size & 86,124,644 & 7,618,651 \\
+\midrule
+\textbf{Gender} & & \\
+Missing & 14,071,200 (16.34\%) & 4,708 (0.06\%) \\
+Male & 37,998,030 (44.12\%) & 4,108,522 (53.93\%) \\
+Female & 34,055,414 (39.54\%) & 3,505,421 (46.01\%) \\
+\midrule
+\textbf{Birth Date Information} & & \\
+Missing & 52,405,914 (60.85\%) & 677,215 (8.89\%) \\
+Only year & 13,692,092 (15.90\%) & 2,389,882 (31.37\%) \\
+Year and Month & 849,377 (0.99\%) & 195,874 (2.57\%) \\
+Complete Date & 19,177,261 (22.27\%) & 4,355,680 (57.17\%) \\
+\midrule
+\textbf{Death Date Information} & & \\
+Missing & 64,383,957 (74.77\%) & 2,656,270 (34.87\%) \\
+Only year & 6,736,492 (7.82\%) & 1,143,731 (15.01\%) \\
+Year and Month & 853,888 (0.99\%) & 217,310 (2.85\%) \\
+Complete Date & 14,150,307 (16.43\%) & 3,601,340 (47.27\%) \\
+\midrule
+\textbf{Birth Location Information} & & \\
+Missing & 70,464,808 (81.82\%) & 1,048,638 (13.76\%) \\
+Reported & 15,659,836 (18.18\%) & 6,570,013 (86.24\%) \\
+\midrule
+\textbf{Death Location Information} & & \\
+Missing & 74,861,173 (86.92\%) & 3,290,684 (43.19\%) \\
+Reported & 11,263,471 (13.08\%) & 4,327,967 (56.81\%) \\
+\midrule
+\textbf{Parent/Child Linkage} & & \\
+Missing & 47,172,309 (54.77\%) & \\
+At least one link & 38,952,335 (45.23\%) & 7,618,651 (100.00\%) \\
+\bottomrule
+\end{tabular}
+\caption{Absolute frequencies and percentage of missing and non-missing values in relevant demographic variables in the complete sample and in the analytical sample.}
+\end{table}
+\section{Details on the Estimation of the Smoothed Mortality Rates}
+To estimate life expectancy at age 30 from online genealogies, we rely on the R package developed by \citet{camarda2012mortalitysmooth} that allows to smooth mortality rates over years and ages.\\
+We consider mortality experienced by individuals, who were born and died in Sweden, during the historical period 1751-1900. To obtain smoothed estimates of mortality rates by year and age, we model the number of deaths in a year t at an age x $Y\dn_{xt}$  in Sweden as a Poisson distribution.
+$$Y_{xt}\sim\mathcal{P}(E\dn_{xt}\cdot\mu\dn_{xt})$$
+$$x=30,…,80$$
+$$t=1751,…,1900$$
+Where $E\dn_{xt}$ indicates the number of exposed Swedish individuals in year t and age x and $\mu\dn_{xt}$ denotes the risk of death for Swedish individuals aged x in year t.\\
+For the performance of the mortality analysis, death counts, exposure and mortality risks by year and age are arranged in rectangular matrices, called Y, M and E, in which rows represent ages and columns refer to years. The smoothness is achieved by incorporating two-dimensional P-splines. Specifically, we model the mean of the Poisson distribution of the number of deaths as follows.\\
+$$\log{(E(\mathbf{Y}))}=\log{⁡(\mathbf{E})}+\log{⁡(\mathbf{M})} = \log{⁡(\mathbf{E})}+ \mathbf{B}\dn_y\mathbf{A}\mathbf{B}\dn_a^'$$
+In the model, the B-splines spaced over the ages are stored in the regression matrix $\mathbf{B}\dn_a$ of dimension  $k\dn_a\times k\dn_a$. The B-splines spaced over the years are stored in the regression $\mathbf{B}\dn_y$ of dimension $k\dn_y\times k\dn_y$. Both $\mathbf{B}\dn_a$ and $\mathbf{B}\dn_y$ have an associated set of regression coefficients. Note that the numbers $k\dn_a$ and $k\dn_y$ indicate the number of B-splines chosen over the ages ($k\dn_a$) and years ($k\dn_y$). Following the guidelines by \citet{camarda2012mortalitysmooth}, we chose B-splines that are equally spaced over the years and the ages. The rows of the matrix $\mathbf{A}$ of dimension $k\dn_a\times k\dn_y$  denote the regression coefficients for $\mathbf{B}\dn_a$, whereas its columns indicate the regression coefficients for $\mathbf{B}\dn_y$. The estimation of the regression parameters is performed via Iterative Regression Weighted Least Squares (IRWLS). We set the diagonal matrix of weights required for this estimation procedure to be equal to be the identity.\\
+To reduce the number of parameters in the model, we can choose the number of B-splines with an additional two-dimensional penalty P on the regression coefficients.
+$$\mathbf{P}=\lambda\dn_a\bigg(I\dn_{k_y}\otimes \mathbf{D}\dn_a^{'}\mathbf{D}\dn_a\bigg)+\lambda\dn_y\bigg(I\dn_{k_a}\otimes \mathbf{D}\dn_y^{'}\mathbf{D}\dn_y\bigg)$$
+Where $\lambda\dn_a $and $\lambda\dn_y$ are the smoothing parameters used for the ages and the years. $\mathbf{D}\dn_a$ and $\mathbf{D}\dn_y$ are the difference matrices. $I\dn_{k_y}$ and $I\dn_{k_a}$ are identity matrices of dimension $k\dn_y$ and $k\dn_a$ respectively. The symbol $\otimes$ stands for the Kronecker product. The optimal values for $\lambda\dn_a $and $\lambda\dn_y$ are chosen so that either Bayesian Information Criterion (BIC) or Akaike Information Criterion are minimized.
+To smooth mortality rates in R, we employed the function mort2Dsmooth(x,y,Z,offset) from the R package mortalitysmooth by Camarda (2012). The function requires the following arguments:
+\begin{enumerate}[label=(\alph*)]
+    \item A vector of ages named x (in our application x= 30,…,80)
+    \item A vector of years named y (in our application y=1751,…,1900)
+    \item A matrix of death counts over ages (rows) and years (columns) named Z (matrix $\mathbf{Y}$ in the model notation)
+    \item A matrix of logged population counts over ages (rows) and years (columns) named offset (matrix $\mathbf{E}$ with log-transformed entries in the model notations)
+\end{enumerate}
+Concerning the remaining arguments, we opted for the default options. Optional arguments include:
+\begin{enumerate}[label=(\alph*)]
+    \item The degree of the polynomials for the construction of B-splines (q), whose default option is set to be q=3 (necessary for the construction of matrix $\mathbf{B}$)
+    \item The order of the differences for the penalty matrix (d), whose default option is set to be d=2 (necessary for the specification of penalty matrices $\mathbf{D}\dn_a$ and $\mathbf{D}\dn_y$)
+    \item A matrix of weights over the ages and years (W) which is set by default to be equal to the identity matrix (necessary for the specification of the diagonal matrix of weights to be used in the estimation of the regression coefficients)
+    \item The selection of the smoothing parameters ($\lambda\dn_a $and $\lambda\dn_y$ in the model notation) is carried out by default using Bayesian Information Criterion (BIC). Alternative selection criteria can be specified via the option method
+\end{enumerate}
+As part of the output, the function \textit{mort2Dsmooth} provides a matrix of smoothed mortality rates over the ages and the years. Exploiting standard life table relationships, these smoothed mortality rates by ages and years are then used to obtain smoothed estimates of life expectancy at birth and at age 30.
+
+
+
+
+
+
+
+
+\section{Additional Plots on Quality and Completeness of Demographic Information}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Fig/Ch2/ch2figA1.png}
+    \caption{Percentage of non-missing values for 4 relevant demographic variables in the dataset, by country of birth of the focal individual.}
+    \label{ch2figA1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Fig/Ch2/ch2figA2.pdf}
+    \caption{Percentage of years of birth ending with 0 or 5, by country of birth and birth cohort.}
+    \label{ch2figA1}
+\end{figure}
+
+\begin{sidewaystable}
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Type of Relative} & \textbf{Children} & \textbf{Parents} & \textbf{Grandparents} & \textbf{Siblings} & \textbf{Aunts \& Uncles} & \textbf{Cousins} & \textbf{Grandchildren} \\
+\midrule
+Intercept                & -0.9420 (0.0015)  & 2.1268 (0.0021)  & -0.6295 (0.0011)      & -0.3781 (0.0013)  & 0.4618 (0.0011)        & 0.7929 (0.0016)  & -0.3481 (0.0020)  \\
+Birth Year (Yes)         & 0.7193 (0.0015)   & 0.7448 (0.0009)  & 0.4147 (0.0010)       & 1.0749 (0.0013)   & 0.4516 (0.0011)        & 0.6863 (0.0016)  & 0.4259 (0.0020)   \\
+Nr of Relatives          & 0.2361 (0.0001)   & 0.9680 (0.0010)  & 0.3507 (0.0002)       & 0.1412 (0.0000)   & 0.1139 (0.0000)        & 0.0510 (0.0000)  & 0.1334 (0.0000) \\  
+\midrule
+
+Intercept                & -1.1837 (0.0012)  & -2.0984 (0.0031) & 0.5676 (0.0008)       & -0.5448 (0.0008)  & 0.0237 (0.0008)        & 0.5744 (0.0010)  & -0.4926 (0.0015)  \\
+Death Year (Yes)         & 0.6840 (0.0012)   & 0.4690 (0.0006)  & 0.1647 (0.0005)       & 0.6939 (0.0007)   & 0.3192 (0.0008)        & 0.4019 (0.0010)  & 0.2377 (0.0016)   \\
+Nr of Relatives          & 0.2147 (0.0001)   & 1.0318 (0.0016)  & 0.0909 (0.0002)       & 0.1683 (0.0001)   & 0.1373 (0.0001)        & 0.0536 (0.0000)  & 0.1185 (0.0000)   \\
+\midrule
+Intercept                & -1.0153 (0.0013)  & 2.2153 (0.0036)  & -0.9520 (0.0016)      & -0.8279 (0.0010)  & -0.3143 (0.0013)       & 0.3158 (0.0014)  & -0.6374 (0.0016)  \\
+Birth Country (Yes)      & 0.3615 (0.0013)   & 0.5097 (0.0012)  & 0.3544 (0.0013)       & 0.4845 (0.0010)   & 0.6805 (0.0011)        & 0.7612 (0.0014)  & 0.3553 (0.0017)   \\
+Nr of Relatives          & 0.0422 (0.0001)   & 0.9417 (0.0017)  & 0.3389 (0.0003)       & 0.0244 (0.0001)   & 0.1387 (0.0001)        & 0.0521 (0.0000)  & 0.1237 (0.0000)   \\
+\midrule
+Intercept                & -1.4895 (0.0014)  & 2.2700 (0.0043)  & 0.8599 (0.0014)       & 0.9690 (0.0011)   & -0.5005 (0.0012)       & 0.0795 (0.0012)  & 0.8895 (0.0015)   \\
+Death Country (Yes)      & 0.6586 (0.0014)   & 0.4457 (0.0008)  & 0.2254 (0.0009)       & 0.6926 (0.0010)   & 0.3858 (0.0011)        & 0.4506 (0.0013)  & 0.2517 (0.0017)   \\
+Nr of Relatives          & 0.1982 (0.0002)   & 0.9804 (0.0022)  & 0.3275 (0.0004)       & 0.1747 (0.0001)   & 0.1437 (0.0001)        & 0.0536 (0.0000)  & 0.1067 (0.0001)   \\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of the negative binomial regression models to test association in terms of quality, by type of relative and demographic variable.}
+\end{sidewaystable}
+\newpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Fig/Ch2/ch2figA3.pdf}
+    \caption{Percentage of years of death ending with 0 or 5, by country of birth and death cohort.}
+    \label{ch2figA1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Fig/Ch2/Ch2FigA4.png}
+    \caption{Difference between the age-sex distribution in percentage between the Swedish population from FamiLinx by quality level (precise birth and death dates against at least one non-precise date) and the registered Swedish population over the historical period 1751-1900.}
+    \label{ch2figA1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Fig/Ch2/Ch2FigA5.pdf}
+    \caption{Difference between the age-sex distribution in percentage between the Swedish population from FamiLinx by quality level (precise birth and death dates against at least one non-precise date) and the registered Swedish population over the years 1751, 1800, 1850 and 1900.}
+    \label{ch2figA1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Fig/Ch2/Ch2FigA6.pdf}
+    \caption{Life expectancy at birth in Sweden for the historical period (1751-1900) by sex and quality level (precise birth and death dates against at least one non-precise date) in FamiLinx and Swedish life expectancy at birth from the HMD.}
+    \label{ch2figA1}
+\end{figure}
+
+
+
+\chapter{Appendix B: Supplemental Information}
+%\section{Supplemental Information}
+
+
+
+
+\section{Additional Tables and Figures}
+\begin{table}[H]
+ \begin{threeparttable}[b]
+ 
+\centering
+    \caption{Data sources for mortality, fertility and population estimates by country}
+    \begin{tabular}[width=1cm]{|c|c|c|c|}
+    \hline
+    \makecell{\textbf{Country}}
+    & \makecell{\textbf{Child Mortality} ($q_{0-4}$)} & 
+    \makecell{\textbf{Fertility} ($TFR$)}
+     & \makecell{\textbf{Age-sex}\\ \textbf{proportions}} \\
+    \hline
+    USA & \makecell{\citet{hacker2010decennial} (1790-1899) \tnote{†},\\ Human Life-Table Database\\ (1900-1910)} & \makecell{\citet{coale2015new}\\ (1800-1910) \tnote{‡}} & \makecell{IPUMS censuses\\(1850-1910)\tnote{†}}\\
+    \hline
+    Norway &  \makecell{Human Mortality Database\\(1846-1910)} & \makecell{Human Fertility Collection\\(1845-1910)} & \makecell{Human Mortality \\ Database\\(1846-1910)} \\
+    \hline
+    Netherlands & \makecell{Human Mortality Database\\(1850-1910)} & \makecell{\cite{chesnais1992demographic} \\
+    (1830-1900) \tnote{‡}\\ Human Fertility Collection \\(1906-1910)}  & \makecell{Human Mortality \\ Database\\(1856-1910)} \\
+    \hline
+    Sweden & \makecell{Human Mortality Database\\(1751-1910)} &  \makecell{Human Fertility Collection \\(1751-1910)} & \makecell{Human Mortality \\ Database\\(1751-1910)}\\
+    \hline
+    \makecell{England \& Wales} & \makecell{\cite{wrigley1997english} (1751-1836) \tnote{‡},\\Human Mortality Database\\(1841-1910) \tnote{‡}} & \makecell{\cite{woods2000demography} (1800-1910) \tnote{‡}} &  \makecell{\cite{wrigley1997english}\\ (1751-1836)\tnote{‡} \\Human Mortality \\ Database\\(1841-1910)}  \\
+    \hline
+    Denmark & \makecell{Human Mortality Database\\(1835-1910)}  & \makecell{Human Fertility Collection \\(1878-1910)} & \makecell{Human Mortality \\Database\\(1835-1910)}\\
+    \hline
+    Finland & \makecell{Human Life-Table Database \\(1751-1877) \tnote{†} \\Human Mortality Database\\(1878-1910)}  & \makecell{Human Fertility Collection \\(1866-1910)} & \makecell{Human Mortality \\ Database\\(1878-1910)}\\
+    \hline
+    France & \makecell{\cite{blayo1975mortalite}(1751-1815) \tnote{†} \\ Human Mortality Database\\(1816-1910)} & \makecell{\cite{pison2012france}\\(1800-1891) \tnote{‡}\\ Human Fertility Collection \\(1892-1910)} &  \makecell{Human Mortality \\ Database\\(1816-1910)} \\
+    \hline
+    \end{tabular}
+\begin{tablenotes}
+       \item [†] Only ten-year estimates  are available.
+       \item [‡] Only five-year population estimates are available.
+
+\end{tablenotes}
+    \label{tab:data_source}
+    \end{threeparttable}
+\end{table}
+
+
+Table \ref{tab:data_source} illustrates the different data sources with accurate demographic rates, namely probability of death under age 5 $q_{0-4}$, total fertility rate $TFR$  and proportion of individuals by age and sex. The availability of accurate demographic information varies by country and over time. Additionally, demographic estimates are not always available on a yearly basis. In most countries, we only observe quinquennial or decennial estimates. To overcome this issue, we employ linear interpolation.
+
+
+
+
+\begin{table}[H]
+    \centering
+\caption{Distribution of the missing values in the main demographic variables in FamiLinx.}
+
+
+    \begin{tabular}[width=10cm]{ccc}
+    \textbf{Variable} & Absolute size & $\%$ \\
+    \hline
+    \textbf{Sample Size} & $86,124,644$ &\\
+    \hline
+        \textbf{Sex} &  &  \\
+        Missing & $14,071,200$ & $16.34\%$ \\
+        Male & $37,998,030$ & $44.12\%$\\
+       Female & $34,055,414$ & $39.54\%$ \\
+       \hline
+     \textbf{Birth Date} & & \\
+     Missing & $52,405,914$ & $60.85\%$ \\
+     Only Year & $13,692,092$ & $15.90\%$\\
+    Year and Month & $849,377$ & $0.99\%$ \\
+    Complete Date & $14,150,307$ & $22.27\%$ \\
+        \hline
+     \textbf{Death Date} & & \\
+     Missing & $64,383,957$ & $74.77\%$ \\
+     Only Year & $6,736,492$ & $7.82\%$ \\
+    Year and Month & $853,888$ & $0.99\%$ \\
+    Complete Date & $14,150,307$ & $16.43\%$ \\
+    \hline
+       \textbf{Birth Location} & & \\
+        Missing & $74,464,173$ & $81.82\%$\\
+        Reported & $15,659,836$ & $18.18\%$ \\
+    \hline 
+      \textbf{Death Location} & & \\
+        Missing & $74,861,173$ & $86.92\%$\\
+        Reported &  $11,263,471$ & $13.08\%$ \\
+        \hline
+    \end{tabular}
+
+    \label{tab:demo_freq}
+\end{table}
+
+Table \ref{tab:demo_freq} shows the distribution of missing values in the main demographic variables in FamiLinx. As the data is generated from users, the data are affected by a high of missing values. Detail discussion on the quality of FamiLinx can be found in \citet{colasurdo2024using} and \citet{minardi2024historical}.
+
+
+\begin{table}[H]
+     \caption{Sample sizes and person-years by country in the selected analytical sample.}
+    \centering
+    \begin{tabular}{|c|c|c|}
+    \hline
+    Country & Sample Size (\%) & Person-Years\\
+    \hline
+    USA & $953,236$ ($57.20$) & $63,102,666$ \\
+    Norway & $145,515$ ($8.73$) & $9,229,826$ \\
+    Netherlands & $126,307$ ($7.57$) & $7,181,535$ \\
+    Sweden & $125,496$ ($7.52$) &  $7,414,288$ \\
+    England \& Wales & $117,843$ ($7.07$) & $6,797,670$ \\
+    Denmark & $49,509$ ($2.97$) & $2,961,458$ \\
+    Finland & $43,815$ ($2.63$) & $2,475,602$ \\
+    France & $38,388$ ($2.30$) & $2,150,470$\\
+    \hline
+    \end{tabular}
+    \label{tab:table_descriptive}
+\end{table}
+
+Table \ref{tab:table_descriptive} displays the country-specific sample sizes, percentages and person-years in the analytical sample. The US is the country with the largest number of individuals. The selected countries are among the top 20 countries with largest number of recorded vital events (either births or deaths).
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=8cm]{phi_plot.pdf}
+    \caption{Simulated patterns for the age-specific fertility proportions ($\phi\dn_{x,a,t}$).}
+    \label{fig:phi}
+\end{figure}
+
+Figure \ref{fig:phi} displays 200 draws for $\phi_{x,t,c}$ based on equation \ref{eq:gamma}. Based on the simulations, it seems that we are able to capture various age-specific fertility curves. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=10cm]{plot_nu.pdf}
+    \caption{Median posteriors for the parameters $\nu\dn_{t}$ with $95\%$ credible intervals.}
+    \label{fig:under_rep}
+\end{figure}
+
+The figure shows the median posterior estimates of the parameters $\nu\dn_{t}$ coupled with the $2.5\%$ and $97.5\%$ quantiles for the period $1751-1910$. Values values of $\nu\dn_{t}$ greater than $0$ imply an over-representation of the expected number of children under age $5$ per woman aged $15-49$ in the genealogical populations compared to the real one. In the opposite case the same quantity in the genealogical sample is underrepresented.\\
+We note that the estimates of the parameter in the first phase of the historical period are mostly informed by Sweden and England,  the only countries with accurate population percentages by age and sex for the entire period under analysis. Starting from the beginning of the 19th century an increasing number of countries presents representative population estimates by age and sex.
+The median posterior estimates for the parameters $\nu_t$ decreases up to the middle of the 19th century. This result could be driven by two potential mechanisms. First, by 1850 an increasing number of countries presents representative population estimates by age and sex and their contribution results in a decrease of the estimates for $\nu$. Second, this decrease could be explained by the impact of transatlantic migrants. The exclusion of individuals with distinct birth and death years from our analytical sample may lead to an increase in the under-representation of the individuals that were born in Europe during the period 1800-1850 and migrated to the US during their life course. Starting from 1850, the parameter increases and approaches the value of 0. This result is consistent with the previous literature \citep{stelter2022representativeness,colasurdo2024using,minardi2024historical}, which underlines that genealogical populations from FamiLinx are representative towards the end of the 19th century. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=10cm]{plot_theta_sim.pdf}
+    \caption{Median posteriors for the (logged) parameter $\theta\dn_{a,t}$ with $95\%$ credible intervals.}
+    \label{fig:under_rep}
+\end{figure}
+The plot displays the median posterior estimates for the parameters $\theta\dn_{a,t}$ for all the countries during the historical period $1751-1910$. The interpretation is similar to $\nu_t$ and is country-specific. In general, the representativeness of the expected number of children under $5$ per woman aged $15-49$ decreases from 1751 up to 1850 for all the European countries, while it remains roughly stable for the US. In the subsequent historical period ($1851-1910$), the representativeness improves for all countries apart from the Netherlands. Additionally, in the last decade of the study period, Sweden is affected by sudden downward fluctuation. This finding could be explained by a severe under-representation of Swedish individuals born between 1900 and 1910. 
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=16cm]{plot_xTFR_results.pdf}
+    \caption{Time series of xTFR estimates for the historical period 1751-1910 by country.}
+    \label{fig:xTFR}
+\end{figure}
+
+Figure \ref{fig:xTFR} displays the indirect extended $TFR$ estimates based on the class of indicators introduced by \citet{hauer2020population}. $xTFR^*$ indicates our proposed indirect indicator that accounts for the non-representativeness of the online genealogical populations, while $xTFR$ and $xTFR^+$ denote the unadjusted and mortality-adjusted $xTFR$ estimates. Consistently with the results for $iTFR$, by accounting for the mortality of children and the non-representativeness of children under 5 and of women aged 15-49, we obtain more accurate $TFR$ estimates.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+
+
+\section{Extraction of birth and death countries}
+
+Following the procedure by \cite{colasurdo2024using}, the extraction of the birth and death countries relies on three methods ranked in order of preference:
+\begin{itemize}
+    \item \textit{exact matching using the reported country code}: birth and death countries determined from the reported two-digit country code.
+    \item \textit{regular expression matching}: birth and death countries established by a set of text strings, known as regular expressions, that specify a matching pattern for the name of the country of interest.
+    \item \textit{latitude and longitude for a location}: latitude and longitude coordinates inferred by \cite{kaplanis2018quantitative}
+\end{itemize}
+
+To establish the definitive birth and death locations, the country names from inferred latitude and longitude coordinates are determined harnessing a geo-parsing algorithm. Subsequently, the records belonging to the top 20 countries with the highest number of vital events (births and deaths) are identified. Then, the birth and death countries are determined using the country codes and text strings reported in the records from the top 20 countries according to \textit{exact matching using the reported country code} and \textit{regular expression matching}. 
+Then, to each profile, we assign the birth country determined according to the most accurate method.
+For instance, if a profile presents two different birth locations, one determined by exact matching and the other based on the inferred coordinates, we assign to the individual the birth country identified by means of the exact matching method since we regard this method as more accurate. We prefer methods based on text strings since the inferred latitude and longitude by \cite{kaplanis2018quantitative} may be subject to reporting errors due to historical changes in boundaries between countries.
+
+
+
+\newpage 
+
+
+\section{Proof for the TFR decomposition}
+
+Let us assume that the fertility rates in the population are strictly positive over the age interval $[15,50)$ and zero otherwise.\\
+We define the following quantities.
+
+\begin{itemize}
+    \item $F_x$ is average fertility rates over the age interval $[x,x+5)$
+    \item $TFR$ is the total fertility rates. $TFR=5\cdot\sum\limits_{x=15}^{45}F_x$.
+    \item $\phi_x = \frac{5\cdot F_x}{TFR}$ is the total fraction of fertility occurring in the age group $x$
+    \item $L_x$ denotes the person-years lived in age group $a$ from an abridged life table with a radix $l_0=1$
+    \item $W_x$ is the observed number of women in the age group $x$
+    \item $W_{15-49}=\sum\limits_{x=15}^{45}W_x$ is the total observed number of women in the age interval $[15,50)$.
+    \item $r$ is called under-reporting multiplier and indicates the ratio of the child/woman ratio (CWR) in the true population of interest to the CWR estimated from the genealogical sample. This measure can be interpreted by how much the genealogy-based CWR should be inflated to be equal to the CWR calculated in the general population. \\$$r=\frac{\frac{C^{\text{true}}}{W^{\text{true}}}}{\frac{C}{W}}$$
+\end{itemize}
+
+Following standard cohort-component projection methods (see \cite{wachter2014essential} for details), we are able to calculate the expected number of surviving children aged 0-4 per woman in the age groups $x$ ($x=15-19,\dots,45-49$) at the end of the five-year period, which we call $K_x$.\\
+
+$$K_x = \bigg[\frac{L_{x-5}}{L_x}\cdot F_{x-5}+F_x\bigg]\cdot\frac{L_0}{2}$$
+
+The mathematical trick is to multiply and divide the right-hand side of the previous equation by $5\cdot TFR$. This enables us to obtain a new expression that depends on the $TFR$.
+
+
+$$K_x = TFR\cdot \frac{L_0}{5} \cdot \frac{1}{2} \bigg[\frac{L_{x-5}}{L_x}\cdot \phi_{x-5}+\phi_x\bigg]$$
+
+We can decompose the expected number of children per woman in the age class $a$ into three factors.
+$$K_a = TFR\cdot \frac{L_0}{5} \cdot \frac{1}{2}\cdot p_x$$
+
+The first two factors are identical across all the age classes, whereas the last factor $p_x$ varies depending on the age group. The latter can be defined as the average of the fertility proportions experienced by age groups $x$ and $x-5$.\\
+The total number of expected children aged $0-4$ (C) can be calculated as a weighted sum of the expected number of children for each maternal age class using as weights the number of exposed women in each specific age group.
+$$C=\sum\limits_{x=15}^{45}K_xW_x$$
+It follows
+
+$$C=\sum\limits_{x=15}^{45}TFR\cdot \frac{L_0}{5} \cdot \frac{1}{2} \cdot p_x\cdot W_x=TFR\cdot \frac{L_0}{5} \cdot \sum\limits_{a=15}^{45} p_x\cdot W_x $$
+
+If we divide both sides of the previous equation by the number of women in reproductive ages $W$, we get the CWR on the left-hand side, which is expressed as a function of the $TFR$.
+
+$$\frac{C}{W}=\sum\limits_{x=15}^{45}TFR\cdot \frac{L_0}{5} \cdot \frac{1}{2} p_xW_x=TFR\cdot \frac{L_0}{5} \cdot \sum\limits_{x=15}^{45} p_a\frac{W_x}{W} = TFR\cdot \frac{L_0}{5} \cdot p_{\bar{x}} $$
+
+where $p_{\bar{x}}$ can be thought as a weighted average of $p_x$, which depends both on the age fertility patterns as well as the number of women in maternal ages.\\
+
+In addition, if we assume that the sample, from which we retrieve the population counts, is not representative of the whole population, we can add an adjustment factor $r$. This factor takes into account possible biases in the Child-Woman ratios.
+
+$$\frac{C}{W}\cdot r = TFR\cdot \frac{L_0}{5} \cdot p_{\bar{a}}  $$
+
+Rearranging the previous equation for the $TFR$, the expression becomes
+
+$$TFR =  r \cdot \frac{1}{p_{\bar{x}}}\cdot\frac{1}{s}\cdot\frac{C}{W}$$
+
+The previous equation decomposes the $TFR$ as a product of four factors: the CWR, a survival multiplier $\bigg(\frac{1}{s}\bigg)$, an age-structure multiplier $\bigg(\frac{1}{p_{\bar{x}}}\bigg)$ and an under-reporting multiplier ($\tau$).
+
+\section{Age-multiplier in $xTFR$, $xTFR^{+}$, $xTFR^{*}$}
+
+To estimate the age-multiplier in $xTFR$, following \cite{hauer2020population},  1,804 fertility schedules in the Human Fertility Database (HFD), for which the true TFR is known, were examined. For each country $c$ and year $t$, the average $TFR^{*}_{t,c}$ over the previous five years was calculated $\bigg(TFR^{*}_{t,c}=\frac{1}{5}\sum\limits_{i=t-4}^{t}TFR^{*}_{i,c}\bigg)$. The empircal values were divided by the observed child-woman ratios $\bigg(\frac{C_{t,c}}{W_{t,c}}\bigg)$.\\
+We fit a simple linear regression model using  the proportion of women aged 25–34 among those who are aged 15–49 in year $t$ and country $c$ ($\pi_{25−34,t,c}$), and $\bigg(\frac{TFR^{*}_{i,c}}{\frac{C_{t,c}}{W_{t,c}}}\bigg)$ as a response.
+
+$$\frac{TFR^{*}_{i,c}}{\frac{C_{t,c}}{W_{t,c}}}=\alpha_0+\alpha_1\pi_{25−34,t,c}$$
+
+After training the model of the HFD schedules, the following estimates were obtained: $\hat{\alpha}_0=10.65$ and $\hat{\alpha}_1=-12.55$.
+
+
+
+
+
+\section{Model-based simulation}
+
+To test the model, we create an artificial data set made up of three artificial populations whose demographic rates are taken from the United Nations. As an example, we employ demographic rates from Sweden, Finland and the United Kingdom over the period $1950-2010$. \\  
+To simulate the population of mothers and children, we rely on common transition matrices. Given an initial population distribution for a country $a$ at some time $t_0$, we can project it forward via transition matrices $A_{t,c}$. 
+
+
+$$p_{t+5,c}=A_{t,c}p_{t,c}$$
+
+
+where $\mathbf{p_{t,c}}$ is a column vector of dimension $\omega$ with female population counts by age. $A_{t,c}$ is a $\omega\times\omega$ matrix.
+
+
+\[
+\mathbf{p_{t,c}} &= \begin{bmatrix}
+p_{0,t,c} \\
+p_{5,t,c} \\
+p_{10,t,c}  \\
+p_{15,t,c} & \\
+\vdots & \\
+p_{\omega,t,c} 
+\end{bmatrix}
+\]
+
+\[
+\mathbf{A}\dn_{t,c} = \begin{pmatrix}
+f_{0,t,c} & f_{5,t,c} & f_{10,t,c} & \cdots &  f_{\omega-1,t,c} & f_{\omega,t_0,c} \\
+S_{0,t,c} & 0 & 0 & \cdots & 0 & 0 \\
+0 & S_{5,t,c} & 0 & \cdots  & 0 & 0 \\
+0 & 0 & S_{10,t,c} & \cdots & 0 & 0 \\
+\vdots & \vdots & \vdots & \ddots & \cdots & \vdots  \\
+0 & 0 & \dots & \dots & S_{\omega-1,t,c} & 0
+\end{pmatrix}
+\]
+
+
+
+where $$f_{x,t,c} = \frac{L_{0,a,t}}{2}\cdot\Bigg[\frac{L_{x-5,a,t}}{L_{x,a,t}}\cdot F_{x-5,a,t}+F_{x,a,t}\Bigg]\cdot 0.4886$$ $$S_{x,t_0,c}=\frac{L_{x-5,a,t}}{L_{x,a,t}}$$  
+$F_{x,a,t}$ denotes the fertility rate experienced by women aged x in country $a$ and year $t$. It is equal to $0$ if $x$ is outside the age interval $[15,50)$ . $0.4886$ is a biological constant denoting the proportion of female births in a population unaffected by sex selection at birth. $L_{x,a,t}$ denotes the person-years lived by women aged x in year $t$ and country $a$. The numerical values for $F_{x,a,t}$ are taken directly from the United Nations, while $L_{x,a,t}$ are simulated based on equation $\ref{eq:wilmoth}$ with child mortality estimates from the United Nations. \\
+Given the initial female populations ($\mathbf{p_{t,c}}$), we project them forward using the above equation. Each projection involves a different transition matrix filled with the corresponding simulated year- and country-specific demographic rates. By doing so, we get a series of country- and year-specific simulated female populations.\\
+To calculate the total number of children under 5, we multiply the simulated number of daughters by $2.05$.\\ 
+In order to mimic the non-representativeness of the online genealogical data, we let the percentage of recorded children in the three different populations to change linearly from a minimum of $60\%$ in $1950$ up to a maximum $100\%$ in $2010$. The number of women across the different maternal age classes is underestimated by $80\%$ throughout the time period.\\
+We also assume that we have accurate data for Finland for the entire period, for Sweden from 1965 and for the United Kingdom from 1975.\\
+To obtain estimates for the $TFR$ parameters, we fit our proposed model on the simulated data and consider the medians of the marginal posterior samples of the parameters $TFR$ as final estimate. Figure \ref{fig:TFR_sim} shows the median TFR estimates and the corresponding $95\%$ credible intervals for the three simulated populations. True $TFR$ values are shown as asterisks colored in red. The plot suggests that our model-based $TFR$ estimates are quite closed to the true ones. Additionally, we observe that the uncertainty around the $TFR$ estimate of a country increases significantly when accurate population estimates are lacking.\\
+In figure \ref{fig:nu_sim}, we show the median posterior estimates for the parameter $\nu_t$ with the corresponding $95\%$ credible intervals. We note that the median estimates are constantly negative as both women and children are underrepresented throughout the period. In addition, the plot displays an upward trend in the $\nu_t$ estimates as the representativeness of children improves over time. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=10cm]{plot_TFR_sim.pdf}
+    \caption{Median posterior TFR estimates from simulated data and true TFR from United Nations}
+    \label{fig:TFR_sim}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=10cm]{plot_nu_sim.pdf}
+    \caption{Median posterior $\nu_t$ estimates from simulated data.}
+    \label{fig:nu_sim}
+\end{figure}
+
+
+
+
+\begin{table}[H]
+    \centering
+     \caption{Performance of model-based TFR estimates based on MSE.}
+    \begin{tabular}{c|c}
+    Country & MSE \\
+    \hline
+         Finland & $0.00548$ \\
+         Sweden &  $0.00217$\\
+         United Kingdom & $0.00217$ \\
+         
+    \end{tabular}
+   
+    \label{tab:my_label}
+\end{table}
+
+
+
+
+
+
+
+
+\section{Infant mortality estimation}
+The estimation of the probability of death under age 5, denoted by $q_{0-4}$, depends upon the data availability for the country of interest. In our study, accurate child mortality estimates are available for Sweden, England \& Wales, Finland and France for the entire historical period of interest (all the details can be found in table \ref{tab:bias}). However, for the previous countries, excluding Sweden, these estimates are provided for either quinquennial or decennial time intervals. To bridge this gap and obtain yearly time series, we use linear interpolation. \\
+In the other countries lacking historical child mortality data before a certain year, we adopt an assumption whereby mortality levels are approximated by the earliest recorded value. For instance,  if the initial recorded estimate for child mortality is in 1790, we assume that mortality levels preceding 1790 closely resemble those observed in 1790.\\
+From a statistical point of view, the mortality indicators, before child mortality data for a country are collected, are assumed to be generated from a normal distribution with a mean equal to the estimate during the first year of data collection and with a very small variance. Additionally, in absence of yearly time series of child mortality estimates after the first year of data collection, we again employ linear interpolation.\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=16cm]{Mortality_estimates.pdf}
+    \caption{Probability of death under age $5$ ($q_{0-4}$) in the selected countries during the historical period $1750-1910$. Distinct point shapes and colors are employ to distinguish how the estimates were obtained.}
+    \label{fig:child_mortality}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{appendices}
+
+\end{document}

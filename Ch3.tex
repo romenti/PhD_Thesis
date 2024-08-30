@@ -1,0 +1,312 @@
+\documentclass[Thesis]{subfiles}
+
+\begin{document}
+
+
+%\usepackage[sectionbib]{chapterbib}
+\newpage
+\chapter{Bayesian Indirect Estimation of Historical Fertility in Europe and US using Online Genealogical Data}\label{Ch3}\chaptermark{Correcting Fertility in Online Genealogical Data}
+\thispagestyle{empty}
+%\pagecolor{pagecolor}\afterpage{\nopagecolor}
+\vspace{1cm}
+\Large
+Riccardo Omenti\\
+Monica Alexander\\
+Nicola Barban
+\vspace{2cm}
+\clearpage
+
+%\thispagestyle{empty}
+%\pagecolor{pagecolor}\afterpage{\nopagecolor}
+%\section*{}
+%\clearpage
+
+% % --------------------------------------------
+
+\thispagestyle{empty}
+{\centering
+{\Large\bfseries Bayesian Indirect Estimation of Historical Fertility  \\ in Europe and US using Online Genealogical Data  \par}
+\vspace{0.5cm}
+{\large Riccardo Omenti$^{1,\dagger}$, Monica Alexander$^{2,3}$ and Nicola Barban$^{1}$ \par}
+\singlespacing
+{\normalsize $^{1}$\itshape Department of Statistical Sciences, University of Bologna\\[2mm]}
+{\normalsize $^{2}$\itshape Department of Statistical Sciences, University of Toronto\\[2mm]}
+{\normalsize $^{3}$\itshape Department of Sociology, University of Toronto\\[2mm]}
+{\normalsize $^{\dagger}${\itshape Corresponding author:} \url{riccardo.omenti2@unibo.it}}\\
+
+\vspace{1.0cm}
+{\bfseries Abstract \\[5mm]}
+\onehalfspacing
+{\normalsize \justify A growing number of social scientists use online genealogical data as a digital census of historical populations for the examination of past demographic dynamics. The non-representativeness of this data source requires the development of bias-adjusting methods that would enable to obtain more accurate measures of demographic processes. We address this need by proposing a Bayesian modelling framework and an indirect estimation technique to investigate fertility trends in Europe and the United States of America for the historical period 1751-1910, leveraging online genealogical data. Our methods estimates the period total fertility rate (TFR) using  minimal data, specifically women aged 15-49 and children under age 5, while incorporating information about child mortality and data accuracy from various historical sources such as population registers and censuses. 
+The results indicate that, with our methodological approach, online genealogical data can be fruitfully used to examine fertility patterns in regions and historical periods lacking comprehensive national data registration systems.  \par 
+\vspace{0.5cm}	
+\noindent \textbf{Keywords:} $\;\cdot\;$Bayesian Methods$\;\cdot\;$Digital Data$\;\cdot\;$Formal Demography$\;\cdot\;$\\Historical Demography$\;\cdot\;$Indirect Estimation$\;\cdot\;$Fertility}	
+}
+
+\newpage
+
+% --------------------------------------------
+
+\normalsize
+\section{Introduction}
+The increasing availability of non-traditional data sources driven by the so-called "Data Revolution" \citep{kashyap2021has,alburez2019demography,cesare2018promises} highlights the need for the development of new statistical methods that are able to identify sources of biases and to apply appropriate corrections. Among these novel data sources, online genealogical data have gathered significant attention due to their unprecedented wealth of historical information about human societies \citep{alburez2022kinship}. Online genealogical data are scraped from websites where  users upload their own genealogical tree and insert individual-level demographic information about their ancestors, such as gender, birth and death dates and countries. Online genealogies offer an unprecedented opportunity to examine population dynamics in historical periods and countries for which we lack ground-truth population data \citep{stelter2022representativeness,colasurdo2024using}. Nonetheless, as these data sources are not primarily designed for population studies, they are affected by several biases that hamper their usability for demographic research. First, the bottom-up construction of the digital family trees amplifies the likelihood of omitting more distant ancestors. Second, the under-representation of various population subgroups, including women and children who died at an early age, and the over-representation of male individuals with higher socioeconomic status and better demographic conditions lead to a significant selection bias \citep{hollingsworth1976genealogy,stelter2022representativeness,calderon2023analyzing,minardi2024historical}. Third, an individual's inclusion in the genealogy may be affected by the so-called "selective-remembering", as the genealogist is more likely to include ancestors with a prominent role in his (her) family history \citep{chong2022identifying} and to omit relatives who dishonored the family \citep{zhao2001chinese}. Fourth, the high percentage of missing values in essential demographic variables, specifically birth and death dates and countries, makes only a small share of the profiles from online genealogies usable for demographic research \citep{minardi2024historical,colasurdo2024using}. Additionally, online genealogies  are built through a bottom-up approach as users begin the construction from the bottom of their family trees and trace their lineages backwards. As a consequence, online genealogies tend to underestimate childless individuals.\\
+In this paper, we  employ indirect estimation techniques coupled with Bayesian methods to correct fertility estimates that are derived from online genealogical populations by relying on the big genealogical database FamiLinx constructed by \citet{kaplanis2018quantitative}. Indirect estimation techniques permit the measurement of demographic indicators using limited data inputs by borrowing information from multiple data sources. Conversely, Bayesian methods, albeit more complex and computationally more intensive, allow to carry out the estimation of demographic outcomes within a probabilistic framework and to quantify the uncertainty surrounding the estimates.
+In particular, we propose to extend the class of indirect fertility estimates introduced by \citet{hauer2020population} and the Bayesian model developed by \citet{schmertmann2019bayesian} to settings, such as data from online genealogies, in which the study sample is not representative of the general population. The proposed methods yield period total fertility rate ($TFR$) estimates by relying on minimal input, specifically the observed number of children under age 5 and the observed number of women aged 15-49, while accounting for child mortality underestimation and sample over- and under-reporting. Importantly, our approach diverges from traditional methods by eliminating the need for information on the number of births by maternal age. In the context of populations derived from online genealogies, which are characterized by incomplete family trees, the conventional calculation of TFRs based on births disaggregated by maternal ages becomes impractical.\\
+The employment of Bayesian methods for the measurement of demographic processes in  populations, where the available data are limited or imperfect, has become increasingly popular. Bayesian methods in Demography have been developed to measure migration by combining social media data with more traditional sources \citep{alexander2020combining,rampazzo2021framework}, to generate subnational population estimates in data-sparse contexts \citep{alexander2022bayesian}, to reconstruct past populations \citep{wheldon2013reconstructing,voutilainen2020bayesian}, to estimate mortality in historical populations from online genealogical data \citep{chong2022identifying}.\\
+In this research paper, we harness online genealogical data coupled with more traditional data sources to estimate period Total Fertility Rates ($TFR$) for some European countries and the United States of America during the historical period 1751-1910 by means of indirect estimation and Bayesian modelling. Previous studies \citep{blanc2023crowdsourced,blanc2021modernization,minardi2024historical,cozzani2023birth,gay2023revolutionary,pojman2023leaving,hsu2021examining,corti2024trends}, which relied on online genealogical data to study demographic outcomes in Europe and North America, operated under the assumption that these data were representative of the general population. The work by \citet{chong2022identifying} marked the first attempt to develop a Bayesian modelling framework to calibrate mortality rates from online genealogical data with estimates from gold standard data sources such as the Human Mortality Database. To the best of our knowledge, this research paper represents the first study to propose a method to correct total fertility rates derived from online genealogical data.
+Overall, we believe that our proposed methods could open up new opportunities for fertility estimation not only in the context of digital data from online genealogies but also in other data-sparse settings.\\
+The remainder of the paper is structured as follows. First, we provide a description of the big genealogical database \textit{FamiLinx}. Second, we describe in detail the Bayesian modelling approach and the indirect estimation method to estimate period Total Fertility Rates from online genealogical data. Third, we apply the proposed methods to examine historical fertility patterns in the selected countries during the historical period $1751-1910$.  
+
+
+\section{Data}
+\subsection{The FamiLinx database}
+This paper relies primarily on \textit{FamiLinx}, a database derived from publicly available  online genealogies on the website \href{https://www.geni.com}{geni.com}. The database was curated by \cite{kaplanis2018quantitative} that scraped over 86 million profiles from the digital trees on the website \href{https://www.geni.com}{geni.com}. This big genealogical database contains individual-level records about 86 million individuals and information about kinship ties for approximately 43 millions of these profiles. Specifically, the data incorporate micro-level records containing information about essential demographic variables, namely birth and death dates and countries. Thus, this data source generates a sizable population of individuals with life courses unfolding across multiple centuries and countries. \\Despite its massive size, this data set is subject to several limitations that hamper its usability for demographic research. Besides the biases reported in the introduction, this data source significantly over-represent individuals experiencing vital events, i.e., births and deaths, in Western countries \citep{colasurdo2024using}, and displays a large amount of missing values in key demographic variables, i.e., birth and death dates and locations (see table \ref{tab:demo_freq} in the appendix). 
+Furthermore, these data exhibit various reporting errors, which may include improbable ages at death or unreasonable years of birth and death. Hence, before carrying out any demographic analysis, a careful sample selection must be performed. In addition, this data set is afflicted by passive registration. While in active registration systems the data collection authority knows the status of the individual at all times, in passive registration systems, such as  \textit{FamiLinx}, only births and deaths are recorded \citep{colasurdo2024using}. Consequently, these data lack precise information about other essential life course events, including marriages and migrations.\\
+In order to identify the birth and death countries, we employed three methods, which determines the birth and death countries either from the text strings reported in the data or from the latitude and longitude coordinates inferred by \citet{kaplanis2018quantitative}. More details about the determination of the birth and death countries can be found in the appendix.
+\subsection{Sample selection and representativeness}
+Our analysis focuses on seven European (Denmark, England, Finland, France, Norway, Sweden and the Netherlands) and the United States of America. We have opted to select these countries for two major reasons. First, they are among the twenty countries with the highest number of recorded births and deaths in FamiLinx. Secondly, some of these countries are characterized by a long-standing tradition of national data registration systems that can be leveraged to inform the bias of demographic estimates calculated from online genealogical populations.\\
+In order to create the country-specific analytical samples of online genealogical populations, we apply the following criteria:
+\begin{enumerate}[label=(\alph*)]
+    \item The variables sex, birth and death years and countries must be non-missing.
+    \item The profile must have at least one parent or one child. This ensures that each individual  belongs to a family network of size strictly greater than one.
+     \item The birth year must not be greater than 1910.
+     \item The earliest death year cannot be less than 1751.
+    \item The age at death must fall between 0 and 110. 
+    \item The countries of birth and death of the profile must be the same.
+\end{enumerate}
+We do not consider individuals born later than 1910, since \citet{kaplanis2018quantitative} omitted profiles that were still alive as of 2015. Hence, we can only include individuals from birth cohorts that were almost surely extinct in 2015. The earliest year of analysis is 1751 since it represents the year in which accurate demographic data started to become available for at least one country, namely Sweden, among those considered. Additionally, the age restriction enables to omit individuals with biologically implausible ages at death. We exclude migrants, defined in this study as individuals with distinct birth and death countries, due to the lack of information about the exact time of migration.\\
+Figure \ref{fig:pop_pyramid} displays the age-sex distributions of the genealogy-based populations by country in selected years using population pyramids. The thick black lines indicate the true age-sex distribution
+when accurate population estimates are available.
+Overall, figure \ref{fig:pop_pyramid} accentuate no clear convergence in the extent to which the age-sex distributions of the genealogical populations resemble the ones obtained from accurate data sources (see table \ref{tab:data_source} for a detailed description). The genealogy-based age-sex distributions for the US, Sweden and France seem to become more representative towards the end of the nineteenth century. On the contrary, in England \& Wales the age-sex structure of the genealogical population appears to mirror the true one more closely at the beginning of the study period and to worsen in the nineteenth century. In the other countries we observe no clear improvement over time in terms of representativeness of online genealogical populations. Nonetheless, a general tendency of genealogical data to under-represent women and children, albeit with distinct magnitudes, is evident across the entire historical period under examination.
+\\~\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=18cm]{pop_pyramid.pdf}
+    \caption{Genealogy-based and expected population counts by age and sex for selected calendar years.}
+    \label{fig:pop_pyramid}
+\end{figure}
+
+
+
+
+\newpage
+\section{Bayesian Model}
+\subsection{Data Model}
+Drawing inspiration from the modelling framework by \citet{schmertmann2019bayesian}, we propose a Bayesian hierarchical model to measure period Total Fertility Rates using the number of children under age $5$ and the number of women aged $15-49$, while accounting for infant mortality, for the age-specific fertility schedules and for the non-representativeness of the online genealogical populations.\\
+We model simultaneously the number of children aged 0-4 ($C\dn_{a,t}^{(\text{gen})}$) in the genealogical population of country $a$ in year $t$ and the true number of children ($C\dn_{a,t}^{(\textit{true})}$) based on the true age-sex distribution for country $a$ and year $t$. Given the total population size ($P\dn_{a,t}^{(\text{gen})}$) from the genealogical sample in country $a$ during year $t$, we calculate the "true" number of children under $5$ and of exposed women by maternal age by multiplying $P\dn_{a,t}^{(\text{gen})}$ by the true age-sex proportions for country $a$ and year $t$. We assume that both variables are Poisson-distributed:
+\begin{equation}\label{eq:poisson_dist}
+    C\dn_{a,t}^{\text{gen}}|K\dn_{x,a,t}, \tau_{a,t}\sim \mathcal{P}\bigg(\sum\limits_{x=15}^{45} K\dn_{x,a,t}\cdot W\dn_{x,a,t}^{\text{gen}}\cdot \tau\dn_{a,t}\bigg) \quad t\in \mathcal{T}\dn_a\dn^{gen}, a \in \mathcal{A}
+\end{equation}
+\begin{equation}\label{eq:poisson_dist_2}
+    C\dn_{a,t}^{\text{true}}|K\dn_{x,a,t}\sim \mathcal{P} \bigg(\sum\limits_{x=15}^{45} K\dn_{x,a,t}\cdot W\dn_{x,a,t}^{\text{true}}\bigg)
+     \quad t\in \mathcal{T}\dn_a^{true}, a \in \mathcal{A}
+\end{equation}
+where $W^{\text{gen}}\dn_{x,a,t}$ is the number of women in age group x in country $a$ and year $t$ based on the genealogical sample, while $W^{\text{true}}\dn_{x,a,t}$ denotes the true number of women in the maternal ages based on the true age-sex distribution of country $a$ in year $t$. $K\dn_{x,t,a}$ is the expected number of children aged $0-4$ per woman in the maternal age group $x$ during year $t$. In this paper, we assume that fertility outside the age interval $[15,50)$ is zero and that maternal ages are split in five-year age groups. The additional term $\tau\dn_{t,a}$ allows to adjust the mean of the number of children aged $0-4$ from the genealogical sample to take into account the non-representativeness of this data source.\\ 
+$\mathcal{A}$ denotes the set of countries considered for the analysis, while $\mathcal{T}_a^{gen}$ and $ \mathcal{T}_a^{true}$ indicate the set of calendar years for which genealogy-based and true population counts by age and sex are available for country $a$. $\mathcal{T}_a^{gen}$ spans over the temporal period $1751-1910$ for all the countries under analysis. $\mathcal{T}_a^{true}$ does not cover the entire period and varies across countries as official population estimates by age and sex for most of the countries are not available for the entire historical period. 
+\subsection{Construction of $K\dn_{x,a,t}$}
+Following \cite{schmertmann2019bayesian}, the component $K\dn_{x,t,a}$ is derived from standard cohort-component projection methods (see \cite{keyfitz2005applied} for details on these methods). Specifically, by re-arranging the elements in the first row of a projection matrix corresponding to maternal age classes (see the appendix for details), $K\dn_{x,t,a}$ can be written as function of mortality and fertility parameters.
+\begin{equation}\label{eq:expected}
+    K\dn_{x,a,t} = TFR \dn_{a,t}\cdot\frac{L\dn_{0,a,t}}{5}\cdot\frac{1}{2}\cdot\Bigg[\frac{L\dn_{x-5,a,t}}{L\dn_{x,a,t}}\cdot \phi\dn_{x-5,a,t}+ \phi_{x,a,t}\Bigg] 
+\end{equation}
+where $TFR \dn_{a,t}$ denotes the period TFR in country $a$ during year $t$, $L\dn_{x,a,t}$ indicates the person-years lived by women in age group $x$ during year $t$ in country $a$,  $\phi\dn_{x,a,t}$ denotes the fraction of fertility experienced by women in age group $x$ during year $t$ in country $a$. Mathematically, $\phi\dn_{x,a,t}$ is equal to $5\frac{F\dn_{x,t,a}}{TFR\dn_{a,t}}$ where $F\dn_{x,t,a}$ is the fertility rate in age group $x$, year $t$ and country $a$. The latter quantity is assumed to be zero outside the age interval $[15,50)$. The implementation of a Bayesian modelling framework allows for the specification of statistical models to estimate the above mentioned parameters.
+\subsection{Model for Age-specific Fertility}
+To incorporate knowledge about the age-specific fertility patterns, we model the share of life time fertility in a age group $x$ on the log scale as
+\begin{equation}\label{eq:gamma}
+\begin{aligned}
+    \boldsymbol{\gamma}\dn_{a,t} = \boldsymbol{m}\dn + \boldsymbol{y}\dn_{1}\beta\dn_{1,a,t}+\boldsymbol{y}\dn_{2}\beta\dn_{2,a,t}  
+\end{aligned}
+\end{equation}
+where $\gamma_{x,a,t}=\log{\bigg(\frac{\phi\dn_{x,a,t
+}}{\phi\dn_{15,a,t}}\bigg)}$ is an index defined as the log transformation of the ratio of the share of life time fertility in age group $x$ to the share of life time fertility in age group $15-19$.  $\boldsymbol{\gamma}\dn_{t,c}$ is vector whose elements are $\gamma\dn_{x,t,c}$ at the distinct reproductive age groups. The transformation of $\phi\dn_{x,a,t
+}$ ensures that the elements of the vector $\boldsymbol{\gamma}\dn_{t,c}$ on the right hand-side of the above equation can assume both positive and negative values.\\
+$\boldsymbol{y}\dn_{1}$ and $\boldsymbol{y}\dn_{2}$ are components derived from a set of standard age-specific fertility curves. In particular, $\boldsymbol{m}$ is a vector containing the age-specific means of the log-transformed fertility schedules ($\gamma\dn_{x,a,t}$), while $\boldsymbol{y}\dn_{1}$ and $\boldsymbol{y}\dn_{2}$ are the first and second left-singular vectors which are obtained via a Singular Value Decomposition on the matrix $\boldsymbol{Y}\dn$ whose columns are log-transformed age-specific fertility schedules.\\
+For example, in our application to online genealogical data we employ all the available national age-specific female fertility curves available from the Human Fertility Collection (\cite{grigorieva2015methods}) covering the historical period $1751-1910$. The mean and the first two principal components of the log-transformed age-specific fertility  schedules are displayed in \ref{fig:PCA}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=10cm]{PCA_results.pdf}
+    \caption{Example data, mean and principal components of transformed age-specific fertility schedules.}
+    \label{fig:PCA}
+\end{figure}
+The mean $\boldsymbol{m}$ describes the overall age-specific fertility curve. As expected, age-specific fertility patterns increase up to the age class $25-29$ and then start to taper off. The first principal component represents the tendency to postpone childbearing. The second principal component allows the modal reproductive age classes $20-24$ and $25-29$ to have lower fertility levels compared to the other maternal age groups. \\
+We place standard normal priors on the parameters $\beta\dn_{1,a,t}$ and $\beta\dn_{2,a,t}$.
+\begin{equation}
+    \beta_{1,a,t},\beta_{2,a,t} \sim \mathcal{N}(0,1)
+\end{equation}
+From $\gamma\dn_{x,a,t}$, we can easily derive the parameter, $\phi\dn_{x,a,t}$, 
+which can be interpreted as the proportion of fertility experienced by women in age class $x$ during year $t$ in country $a$.
+\begin{equation}
+    \phi\dn_{x,a,t} = \frac{\exp{\bigg(\gamma\dn_{x,a,t}\bigg)}}{\sum\limits_{x=15}^{45}\exp{\bigg(\gamma\dn_{x,a,t}\bigg)}}
+\end{equation}
+
+
+\subsection{Prior on Total Fertility Rates}
+We assign the Total Fertility Rate Parameters ($TFR\dn_{a,t}$) a normal distribution centered around the corresponding historical estimate with a non-informative standard deviation parameter. Specifically, if the historical estimate ($\hat{TFR}\dn_{a,t}$) is available for the year $t$, we use it as a mean. Otherwise, the mean of $TFR\dn_{a,t}$ is set to be equal to the historical estimate closest in time to year $t$ ($\hat{TFR}\dn_{a,t^{*}}$).
+\begin{equation}
+\begin{cases}
+TFR\dn_{a,t} \sim \mathcal{N}(\hat{TFR}\dn_{a,t^{*}},\sigma\dn_{TFR}^2) \quad \text{if estimate is unavailable at time} t\\
+TFR\dn_{a,t} \sim \mathcal{N}(\hat{TFR}\dn_{a,t},\sigma\dn_{TFR}^2) \quad \text{if estimate is available at time} t\dn^*
+\end{cases}   
+\end{equation}
+where $t\dn^*$ denotes the year closest to year $t$ for which an historical $TFR$ estimate is available for country $a$.
+The standard deviation parameter $\sigma_{TFR}$ is assigned an uninformative prior, namely a half-normal distribution with variance equal to $100$. 
+\begin{equation}
+    \sigma\dn_{TFR} \sim \mathcal{N}^{+}(0,100)
+\end{equation}
+The practical implication of this choice is that the marginal posterior distribution of the total fertility rates is only partially informed by the historical $TFR$ estimate. Hence, it is almost entirely be determined by the observed data and by the prior information from the other model parameters governing the data model. 
+\subsection{Model and priors for age-specific mortality}
+The model for $K\dn_{x,a,t}$ also requires the estimation of the person-years $L\dn_{x,a,t}$ parameters. Hence, building on \cite{schmertmann2019bayesian}, we model child and adult mortality employing the two-dimensional mortality model by \cite{wilmoth2012flexible}. In this model, the logarithmic transformation of the age-specific mortality risk ($\mu_{x,t,c}$) is a function of two main parameters $q\dn_{0-4,a,t}$ and $\kappa\dn_{a,t}$. $q\dn_{0-4,a,t}$ indicates the probability of dying under age $5$, while $\kappa_{a,t}$ is a parameter affecting the shape of the age pattern of mortality. This model can written as follows.
+\begin{equation}\label{eq:wilmoth}
+\log{(\mu\dn_{x,a,t})}=a\dn_x+b\dn_x\log{\big(q\dn_{0-4,a,t}\big)}+c_x\big[\log{\big(q\dn_{0-4,a,t}\big)}\big]\dn^2+d_x\kappa\dn_{a,t}
+\end{equation}
+${a_x,b_x,c_x,d_x}$ are age-specific fixed constants derived from various age-specific mortality schedules in the Human Mortality Database. $\mu_{x,t,c}$ indicates the risk of dying in the age group $x$ at time $t$ in country $c$. In order to derive the age-specific life table person-years, we employ well-known demographic relationships.
+The model parameters $q\dn_{0-4,t,c}$ are assigned a Beta distribution as prior. 
+\begin{equation}
+q\dn_{0-4,t,c} \sim \mathcal{B}\bigg(a\big(\hat{q}\dn_{0-4,t,c}\big),b\big(\hat{q}\dn_{0-4,t,c}\big)\bigg)
+\end{equation}
+where $a(\hat{q}\dn_{0-4,t,c})$ and $b(\hat{q}\dn_{0-4,t,c})$ are chosen so that $P(0.9\cdot\hat{q}\dn_{0-4,t,c}\leq q\dn_{0-4,t,c}\leq 1.1\cdot \hat{q}\dn_{0-4,t,c}) = 0.9$. This ensures that the infant mortality in country $c$ at time $t$ lies fairly close to its estimated value with $90\%$ probability. In our example, we calculate the two parameters by means of the utilities available in the R package \textsc{LearnBayes} (\cite{albert2007learnbayes}).\\
+The parameters $\kappa_{t,c}$ are assigned a standard normal prior. This makes sure that their range exits the interval $[-2,+2]$ with a very low probability.
+\begin{equation}
+    \kappa\dn_{t,c} \sim \mathcal{N}(0,1)
+\end{equation}
+By relying on standard relationships of life table quantities, we are able to derive the person-years. Specifically, we know that the survival column from an abridged life table $l\dn_{x,a,t}$ can be written as a function of $\mu\dn_{x,a,t}$. 
+\begin{equation}
+l\dn_{x,a,t}=\begin{cases}
+    1  &\quad \text{if} \quad x=0\\
+    e^{-\mu\dn_{0,a,t}} &\quad \text{if} \quad x=1\\
+    l\dn_{1,a,t}\cdot e^{-4\mu\dn_{1,a,t}} &\quad \text{if} \quad x=5\\
+    l\dn_{x-5,a,t}\cdot e^{-5\mu\dn_{x-5,a,t}} &\quad \forall x>5
+\end{cases}
+\end{equation}
+Similarly, the life table person-years can be determined as follow.
+\begin{equation}
+L\dn_{x,a,t}=\begin{cases}
+    \frac{1}{2}\cdot(l\dn_{0,a,t}+l\dn_{1,a,t})+\frac{4}{2}\cdot(l\dn_{1,a,t}+l\dn_{5,a,t}) &\quad x=0 \\
+    \frac{5}{2}\cdot(l\dn_{x,a,t}+l\dn_{x+5,a,t}) &\quad \forall x\geq 5
+\end{cases}
+\end{equation}
+A detailed discussion on how we estimate child mortality ($q\dn_{0-4,a,t}$) in the countries under analysis can be found in the appendix.
+\subsection{Population adjustment priors}
+The modelling framework by \cite{schmertmann2019bayesian} relies on the assumption that the number of children and women is representative of the true population of interest. Nonetheless, this assumption is violated from online genealogical populations, whose age-sex distribution generally diverge from that of the true population. For this reason, we introduce the parameter $\tau\dn_{a,t}$ that governs the extent to which the expected number of children per woman during year $t$ in country $a$ is under- or over-estimated. This parameter, positive by construction, is modelled on a log-scale and is assumed to be generated from a normal distribution centered around a common parameter $\nu\dn_{t}$, which can be interpreted as a transnational mean and allows to share information across countries. In our example, in absence of ground truth population estimates for a certain country in a given year $t$, its patterns of non-representativeness  will be informed by those of countries with accurate population data during the same year $t$.
+\begin{equation}
+    \log{(\tau\dn_{a,t})} \sim \mathcal{N}(\nu\dn_{t},\sigma\dn_{\tau}^2)
+\end{equation}
+In addition, to ensure that $\tau\dn_{a,t}$ varies in a relatively regular pattern over time, we impose a first-order autoregressive model (AR(1))  on  $\nu\dn_{t}$.
+\begin{equation}
+    \nu\dn_{t} \sim \mathcal{N}(\rho\cdot\nu\dn_{t-1},\sigma\dn_{\nu}^2)
+\end{equation}
+The parameter $\rho$ is assigned a uniform distribution on $[-1,1]$ to ensure stationarity \citep{gelman1995bayesian}.
+\begin{equation}
+    \rho \sim \mathcal{U}(-1,1)
+\end{equation}
+The standard deviation parameters are assigned  half-Normal weakly informative priors.
+\begin{equation}
+    \sigma\dn_{\tau} \sim \mathcal{N}^+(0,1)
+\end{equation}
+\begin{equation}
+    \sigma\dn_{\nu} \sim \mathcal{N}^+(0,1)
+\end{equation}
+\subsection{Model Implementation}
+The model was fitted using the R statistical package \textit{nimble} \citep{de2017programming}. The latter enables to specify the main structure of the model in \textit{R}, compiles it in \textit{C++}, and employs a Metropolis-within-Gibbs Markov Chain Monte Carlo (MCMC) algorithm to sample from the posterior distribution of the model's parameters. \\
+Since our ultimate objective is the estimation of the period $TFR$, we focused on the posterior distribution of the parameter $TFR$ and utilized its median as best estimate.  In order to quantify the uncertainty around this estimate, we built $95\%$ credible intervals by calculating the $2.5\%$ and $97.5\%$ quantiles of the posterior distribution of the parameter $TFR$. For the sake of simplicity, we denote the median of the posterior distribution of the $TFR$ parameter calculated from our proposed model by $bTFR^{*}$. We indicate the same estimate obtained using the Bayesian model by \citet{schmertmann2019bayesian}, which does not include any bias-adjustment process, with $bTFR$. 
+Convergence was assessed visually via trace plots \citep{gelman1995bayesian} and numerically via the potential scale reduction factor.
+\subsection{Validation of the proposed methods}
+We evaluate the performance of our proposed methods against competitors by means of the mean-squared error (MSE) between the proposed estimates and the ground truth.
+\begin{equation}
+    MSE = \frac{\sum\limits_{t\in \mathcal{T}\dn_{a}^{true}}(\hat{TFR}_{a,t}-TFR_{a,t}^{true})\dn^2}{|\mathcal{T}\dn_{a}^{true}|}
+\end{equation}
+where $\hat{TFR}_{a,t}$ is the estimated TFR for country $a$ during year $t$, $TFR_{a,t}^{true}$ is the corresponding ground truth TFR, $\mathcal{T}\dn_{a}^{true}$ is the set of years for which values of $TFR_{a,t}^{true}$ are available for country $a$ and $|\mathcal{T}\dn_{a}^{true}|$ denotes the number of years in the set $\mathcal{T}\dn_{a}^{true}$.\\
+In order to facilitate the comparison among different methods, we report the performance of the proposed estimates ($bTFR^{*}$, $iTFR^*$ and $xTFR^*$) against alternatives in relative terms. Specifically, we divide the MSE of each competitor to the one of our proposed method. In this way, a result larger than $1$ would underline that our proposed method achieves an error lower than its competitors and thus it performs better. In case it is less than 1, the opposite interpretation holds.\\
+\section{Indirect Estimation}
+The employment of a Bayesian modeling framework allows for the estimation of TFR from imperfect data by integrating multiple data sources while accounting for their uncertainty. The main drawback of Bayesian methods is their computational complexity. For this reason, using indirect estimation, we show how the class of TFR indicators developed by \citet{hauer2020population} can be extended to account for the biases in the counts of women and children in online genealogical populations. The idea behind the construction of these demographic indicators is similar to the Bayesian one. First, they only require the number of children under age 5 and of women aged 15-49, eliminating the need for knowledge of the number of births across the distinct maternal ages. Second, they allow to incorporate information about child mortality, age-specific fertility patterns and under-/over-reporting of children under age 5 and of women aged 15-49. \\ In contrast to the Bayesian setting, where demographic parameters are derived from probability distributions and statistical models, in the indirect estimation, the numerical values of these parameters are known a priori from other data sources and are directly incorporated into the demographic indicators. Consequently, the employment of indirect estimation offers a more straightforward approach by allowing for the calculation of the TFR estimates without relying on complex statistical models. However, it lacks the capability to incorporate the uncertainty surrounding the estimation of each demographic quantity.
+\subsection{Method description}
+By rearranging equation \ref{eq:expected},
+\citet{hauer2020population} proposed to decompose the TFR as a product a three major factors.
+\begin{equation}\label{eq:TFR}
+    TFR = \frac{1}{p\dn_{a,t}}\cdot\frac{1}{s\dn_{a,t}}\cdot\frac{C\dn_{a,t}^{(gen)}}{W\dn_{a,t}^{(gen)}}
+\end{equation}
+The previous equation states that the Total Fertility Rate calculated for some country $a$ in year $t$ can factorized into three major components,  which includes the ratio of children aged 0-4 ($C\dn_{a,t}^{(gen)}$) to the number of women aged 15-49 ($W\dn_{a,t}^{(gen)}$), a multiplier for the child survival $\bigg(\frac{1}{s\dn_{a,t}}\bigg)$, a multiplier for the age distribution of mothers at childbearing $\bigg(\frac{1}{p\dn_{a,t}}\bigg)$. In this setting, $\bigg(\frac{1}{s\dn_{a,t}}\bigg)$ and $\bigg(\frac{1}{p\dn_{a,t}}\bigg)$ are treated as numerical constants derived from multiple data sources, while in the Bayesian modelling framework they are generated from statistical models and probabilistic distributions. \cite{hauer2020population} have set $\bigg(\frac{1}{s\dn_{a,t}}\bigg)$ to be equal to $\bigg(\frac{1}{1-0.75\cdot q\dn_{0-4,a,t}}\bigg)$. By changing the approximation for $\bigg(\frac{1}{p_{a,t}}\bigg)$, \cite{hauer2020population} have identified two major classes of indicators. The first set of measures is called Implied Total Fertility Rate ($iTFR$, $iTFR^{+}$) with $\bigg(\frac{1}{p\dn_{a,t}} \approx 7 \bigg)$ and assumes that fertility levels are constant across the maternal age classes. The second measure is named Extended Total Fertility Rate ($xTFR$, $xTFR^{+}$) allows $\bigg(\frac{1}{p\dn_{a,t}}\bigg)$ to be different from $7$ and to depend on the proportion of women aged $25-34$ ($\pi\dn_{25−34,a,t}$)in the age pyramid, specifically $\bigg(\frac{1}{p\dn_{a,t}}\bigg)$ is approximated by $10.65\dn_0-12.55\hat{\alpha}_1\pi\dn_{25−34,a,t}$.\\
+In general, the foundational assumption underlying equation \ref{eq:TFR} is that the count of children under the age of 5, as observed in an age pyramid for country $c$ in year $t$, following adjustments for mortality $\bigg(\frac{1}{s_{a,t}}\bigg)$ and fertility age patterns, can serve as a reliable proxy for recent births to women aged $15-49$ within the same age pyramid. Additionally, this approach hinges on the assumption that the Child-Woman Ratio (CWR) calculated from the age pyramid accurately reflects the ratio observed in the general population.\\Nonetheless, this assumption encounters challenges when applied to populations sourced from online genealogies. Such populations are prone to various biases that compromise their representativeness. Consequently, we propose an extension to the decomposition by \cite{hauer2020population}. This extension introduces a bias multiplier ($r_{a,t}$) designed to address the non-representativeness of the genealogy-based CWRs. The inclusion of this multiplier aims to refine the estimation of fertility rates when counts of children under 5 and of women aged $15-49$ from the population pyramids are biased.\\
+Hence, by including the bias-adjustment multiplier in equation \ref{eq:TFR}, we obtain the following expression. 
+\begin{equation}\label{eq:TFR_ext}
+    TFR_{a,t} = r_{a,t}\cdot\frac{1}{p_{a,t}}\cdot\frac{1}{s_{a,t}}\cdot\frac{C_{a,t}^{\text{(gen)}}}{W_{a,t}^{\text{(gen)}}}
+\end{equation}
+\begin{equation}
+r_{a,t} = \begin{cases}
+        \frac{\text{True CWR in country a}}{\text{Genealogical CWR in country a}} \quad \text{if} \quad a\in\mathcal{T}_{a}^{\text{true}}\\
+        \frac{\text{True CWR in country  $a^*$}}{\text{Genealogical CWR in country $a^*$}} \quad \text{if} \quad a\notin\mathcal{T}_{a}^{\text{true}}
+    \end{cases}
+\end{equation}
+In order to mimic the borrowing of information across countries from our proposed Bayesian modelling framework, we assume that the multiplier $r_{a,t}$ is calculated from the ratio of the true CWR to the genealogical CWR when ground-truth population estimates are available for country $a$ and year $t$. If this is not the case, we set the value of this multiplier to be equal to the one of another country $a^*$ for which ground-truth population counts are available. In our example, we borrow such information from Sweden due to its high quality time series of demographic estimates for the entire period $1751-1910$. By applying the previous correction factor to the decomposition proposed by \cite{hauer2020population}, we proposed two new indicators for the classes of Implied ($iTFR^{*}$) and Extend Total Fertility rates ($xTFR^{*}$). In general, the multiplier $r_{a,t}$  is fairly similar to the parameter $\tau_{a,t}$ in that it denotes the extent to which we are under-/over-estimating the number of children per woman aged $15-49$ in country $a$ during year $t$. 
+\\
+\begin{equation}
+    iTFR^{*} = r\dn_{a,t} \cdot 7 \cdot \bigg(\frac{1}{1-0.75\cdot q\dn_{0-4,a,t}}\bigg) \cdot \frac{C\dn_{a,t}^{\text{(gen)}}}{W\dn_{a,t}^{\text{(gen)}}} 
+\end{equation}
+\begin{equation}
+    xTFR^{*} = r\dn_{a,t} \cdot  (\hat{\alpha}_0+\hat{\alpha}_1\cdot \pi\dn_{25-34}) \cdot \bigg(\frac{1}{1-0.75\cdot q\dn_{0-4,a,t}}\bigg) \cdot \frac{C\dn_{a,t}^{\text{(gen)}}}{W\dn_{a,t}^{\text{(gen)}}} 
+\end{equation}
+\section{Results}
+We illustrate the results of the proposed model-based estimates and indirect indicators in the eight countries of interest for the historical period $1751-1910$. Although our analysis is limited to North America and Europe, the countries under analysis exhibit considerable  heterogeneity in their fertility patterns. France stands as a notable example of a country experiencing an exceptionally early fertility transition, which dates back to the beginning of 1800, roughly seventy years earlier than other nations under examination\citep{wrigley1985fall,weir1984fertility}. United States of America and England \& Wales initiated their fertility decline around 1860s and 1870s, while the other countries did not begin their transition before 1880s \citep{lee2002demographic}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=13cm]{plot_bayes_results.pdf}
+    \caption{Model-based and historical Period TFR. }
+    \label{fig:model_results}
+\end{figure}
+Figure \ref{fig:model_results} illustrates the historical estimates of TFR by country from studies in historical demography or other reliable data sources listed in table \ref{tab:data_source} (red asterisk), the fertility estimates based on the Bayesian model by \citet{schmertmann2019bayesian}, which does not account for the non-representativeness of online genealogical populations (purple squares), the estimates derived from our proposed model (green triangles). A detailed inspection of the plot underlines that our proposed Bayesian model provides TFR estimates that are closer to the estimates  from other studies in Historical Demography or from reliable data sources such as the Human Fertility Collection. If we consider the TFR estimated based on \citet{schmertmann2019bayesian} method, we note that they are generally downward biased as they do not account for the underestimation of children under age $5$ and women aged $15-49$ in online genealogies. As illustrated in table \ref{tab:data_source}, by comparing the performance of our method against the one by \citet{schmertmann2019bayesian}, we observe a wide reduction in the MSE. This result suggests that our proposed model effectively adjusts the biases in online genealogical populations to estimate fertility patterns more accurately. In addition, we observe a higher uncertainty around the TFR estimates in countries and historical period for which accurate population data by age and sex are lacking. Nonetheless, when accurate data  on children under $5$ and of women aged $15-49$ are available, the uncertainty around the TFR estimates decreases and the model estimates mirror the historical TFR values even more closely.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=13cm]{plot_iTFR_results.pdf}
+    \caption{Time series of iTFR estimates  by country.}
+    \label{fig:iTFR}
+\end{figure}
+
+Figure \ref{fig:iTFR} depicts the historical estimates of TFR by country where data are available (red asterisk),  the un-adjusted estimates $iTFR$ and  (blue stars), the mortality-adjusted estimates (purple x symbol) and our proposed estimate $iTFR^*$  (green triangles). In agreement with the Bayesian framework, our proposed estimate exhibits superior performance relative to both the un-adjusted and mortality-adjusted estimates. Similar results are found for $xTFR^*$ (see figure \ref{fig:xTFR}). This finding underlines the necessity of including a multiplier which accounts for the bias in the genealogy-based Child-Woman ratios.
+\begin{table}[H]
+\centering
+\caption{Relative performance of $\mathbf{bTFR}^*$ against the other alternative measures}
+\begin{tabular}{l|llllllll}
+\toprule
+\textbf{Country} & $\mathbf{bTFR}^*$ & 
+$bTFR$ & 
+$iTFR$ &
+$iTFR^+$ & 
+$\mathbf{iTFR}^*$ & 
+$xTFR$ &
+$xTFR^+$ &
+$\mathbf{xTFR}^*$ \\
+\hline
+Denmark & 1.00 & 24.98	& 73.27 & 38.25 & 0.81 & 72.03 & 36.99	 & 0.73 \\
+England \& Wales & 1.00 & 90.80 & 146.88 & 86.62 & 3.07 & 152.41 & 90.82 & 4.81 \\
+Finland & 1.00 & 33.24 & 61.33 & 31.58 & 2.32 & 63.45 & 33.37 & 3.17 \\
+France & 1.00 & 49.63 & 55.42 & 41.67 & 1.52 & 55.12 & 39.85 & 1.46 \\
+Netherlands & 1.00 & 69.41 & 97.65 & 63.74 & 1.62 & 100.06 & 66.19 & 2.45 \\
+Norway & 1.00 & 99.79 & 110.70	 & 67.77	 & 3.33 & 114.65	 & 71.40 & 4.67 \\
+Sweden & 1.00 & 44.06 & 78.47 & 39.94 & 2.09 & 80.08 & 41.57 & 2.16 \\
+USA & 1.00 & 6.99 & 13.39 & 6.62 & 1.29 & 13.77 & 6.87 & 1.28 \\
+\hline
+\bottomrule
+\end{tabular}
+\label{tab:mse_values}
+\end{table}
+Table \ref{tab:mse_values} illustrates the relative performance of the Bayesian estimator ($bTFR^*$) compared to the other estimators across countries. We observe that our proposed Bayesian estimator ($bTFR^*$) outperforms all the other estimators in the majority of the countries, excluding Denmark, in which the bias-adjusted indirect estimates display a slightly lower $MSE$. In general, adjusting for non-representativeness of online genealogical data improves the accuracy of the fertility estimates in both the Bayesian modelling and indirect estimation setting. In both estimation settings, the US exhibit the lowest improvement in the MSE. While the other countries display a more substantial wealth of information on fertility and mortality levels during the historical period $1751-1910$, the high quality country-level demographic data for the US tend to be more scant. As pointed out by \citet{hacker2019fertility}, measuring fertility in the US during the previous historical period is inherently challenging as a national birth registration system was not completed until 1933. In addition, the majority of the national demographic estimates for the US are only available for the white population. In our example, we believe that this limitation is mitigated since the majority of the genealogical US population is most likely white, given the high share of individuals with ancestors from Europe in FamiLinx \citep{kaplanis2018quantitative,pojman2023leaving}. If we compare the proposed US TFR estimates in figures \label{fig:model_results}, \ref{fig:iTFR} and \ref{fig:xTFR}, the fertility trends over time follow quite closely those of the historical TFR estimates for the US white population provided by \cite{coale2015new}. The proposed Bayesian estimator ($bTFR^*$) seems to mirror the historical TFR values by \cite{coale2015new} quite closely before 1850 and after 1870. Conversely, in the period between 1850 and 1870 our proposed method seems to slightly overcorrect the TFR. This finding likely arises from the unavailability of yearly US demographic estimates by age and sex, which does not allow us to properly capture the temporary TFR decline due to the American Civil War for the period 1861-1865. \\
+While studying the timing of the fertility transition is outside the scope of this paper, all countries display trends that generally agree with previous studies in Historical Demography. We can note that France has established itself as the front runner in fertility decline \citep{pison2012france}. In agreement with \citet{jaadla2020revisiting}, England \& Wales experienced an increase in the TFR at the beginning of the eighteenth century and did not start their secular decline until 1880s, whereas  the United States of America entered their fertility transition after the Civil War (1861–65) \citep{hacker2019fertility}. Regarding the other countries, they do not experience any decline in fertility before 1880s with Finland notably maintaining the highest fertility levels by the end of the study period. The time series of our proposed TFR estimators ($bTFR^*$) display the ability of ourto capture exogenous shocks such as famines that caused temporary declines in overall fertility levels. For instance, temporary declines affected Sweden and Finland in 1868-1970 due to the last major Northern-European famine, while the Netherlands suffered from the so-called 'Potato Blight' during the historical period 1846-1847 which caused the loss of roughly $70\%$ of the potato crop\citep{bergman1967potato} and an unprecedented reduction in overall fertility.
+\section{Discussion}
+The spread of technology has furnished population scientists with an unprecedented wealth of data sources, significantly enriching the demographic research landscape \cite{kashyap2021has}. This surge has led to a growing body of literature in demographic research relying on digital data. Although the majority of studies in 'digital' demography have focused on  contemporary populations, we believe that historical demography stands in a unique position to benefit from these novel data streams. The digitization of traditional data sources such as parish records and census, alongside the development of platforms where users from different parts of the world can share their family history, offer much promise for the examination of demographic processes in the past at a more global level. In this paper our focus is on data derived from digital genealogical trees, generated by a transnational network of genealogy enthusiasts dedicated to reconstruct their family history. As they contain demographic information about individuals whose life courses unfolded in the last 400 years across different countries, these repositories provide an unprecedented opportunity to study population dynamics in the past. Nonetheless, as pointed out by \cite{colasurdo2024using}, this data source presents several pitfalls, which hamper its employment in demographic research, including the under-representation of various subgroups such as women and children as well as issues related to the accuracy of the reported demographic information.\\ 
+In response to these challenges, this paper proposes a methodological framework to obtain accurate period TFR estimates from data that are inherently defective. Our proposed methods combine data from online genealogical populations with more traditional data sources in order to obtain more accurate TFR estimates in historical populations. Specifically, we add a bias-adjustment process to the modelling framework developed by \cite{schmertmann2019bayesian} to incorporate information about the extent to which the expected number of children under $5$ per woman aged $15-49$ is under- or over-estimated in online genealogical data. In parallel, we have extended the decomposition by \cite{hauer2020population} by incorporating a multiplier that allows for the correction of the child-woman ratio derived from the online genealogical data and for the exchange of information across countries within an indirect estimation setting.  \\
+The results suggest that the proposed adjustments, both within the Bayesian and indirect estimation frameworks, yield fairly accurate estimates for the period TFR. While both methods enhance noticeable gains in the accuracy of the fertility estimates, the Bayesian model generally outperforms the indirect estimation approach in the majority of countries. Although the employment indirect estimation is appealing due its straight-forward implementation, it does not allow to account for the uncertainty coming from the different data sources. Conversely, the Bayesian approach is favored as it allows to quantify the uncertainty surrounding the fertility estimates, despite being computationally more intensive.   \\ 
+This research paper is not free from caveats. First, by pooling information across countries we assume that biases observed in countries with accurate population data are similar to those observed in countries that lack such estimates. Nonetheless, we acknowledge that this may not be the case as the extent to which population subgroups, stratified by age and sex, in online genealogies are under- or over-represented not only varies across time but also across countries. Second, the assumption of constant child mortality in countries and historical periods lacking accurate estimates may be unrealistic. As Demographic theory suggests, in historical pre-transitional populations child mortality was both high and subjected to  significant fluctuations in response to exogenous factors such as pandemics and famines. Third, the lack of variables such as education and socio-economic status limits our ability to examine heterogeneity in fertility behaviors across population subgroups. Fourth, the absence of information about migration events in FamiLinx prevents us from investigating differences in fertility patterns between native and migrant women. Furthermore, the anonymity of the records in \textit{FamiLinx} does not allow for the implementation of statistical matching techniques to link these data with other more informative micro-level data sources such as censuses.\\
+While our paper has employed  digital data from online genealogies to examine fertility levels in past historical populations, we believe that our methodological framework holds much promise for application in contemporary data-sparse settings such as regions lacking accurate birth registration systems, where social media data could be leveraged for fertility measurement. For instance, our method could be employed to examine fertility patterns  using other digital trace data such as those from Facebook’s Advertising Platform that provides counts of Facebook users stratified by relevant characteristics such as age, sex and location.\\
+To summarize, we have proposed novel extensions to existing indirect estimation techniques by \citet{hauer2020population} and to the Bayesian modelling framework by \citet{schmertmann2019bayesian} to gauge fertility levels in eight countries during the historical period $1751-1910$.
+Both methods allow for the combination of online genealogical data with other historical data sources, whose information was included by means of multipliers in the case of indirect estimation, or through the incorporation of a bias-adjustment process and priors within the  Bayesian modelling framework. In conclusion, this research paper sheds new light on the potential of Bayesian and indirect estimation methods to investigate the fertility patterns in countries and historical periods with imperfect demographic data.
+
+
+%\bibliographystyle{apalike}
+%\bibliography{bibliography.bib}
+
+
+
+
+
+% Create one population pyramids 
+\end{document}

@@ -1,0 +1,379 @@
+\documentclass[Thesis]{subfiles}
+
+\begin{document}
+
+
+%\usepackage[sectionbib]{chapterbib}
+\newpage
+\chapter{Bayesian Indirect Estimation of Historical Fertility in Europe and US using Online Genealogical Data}\label{Ch3}\chaptermark{Correcting Fertility in Online Genealogical Data}
+\thispagestyle{empty}
+%\pagecolor{pagecolor}\afterpage{\nopagecolor}
+\vspace{1cm}
+\Large
+Riccardo Omenti\\
+Monica Alexander\\
+Nicola Barban
+\vspace{2cm}
+\clearpage
+
+%\thispagestyle{empty}
+%\pagecolor{pagecolor}\afterpage{\nopagecolor}
+%\section*{}
+%\clearpage
+
+% % --------------------------------------------
+
+\thispagestyle{empty}
+{\centering
+{\Large\bfseries A Bayesian Model to Estimate Male and Female Fertility\\ Patterns at a Subnational Level  \par}
+\vspace{0.5cm}
+{\large Riccardo Omenti$^{1,\dagger}$, Monica Alexander$^{2,3}$ and Nicola Barban$^{1}$ \par}
+\singlespacing
+{\normalsize $^{1}$\itshape Department of Statistical Sciences, University of Bologna\\[2mm]}
+{\normalsize $^{2}$\itshape Department of Statistical Sciences, University of Toronto\\[2mm]}
+{\normalsize $^{3}$\itshape Department of Sociology, University of Toronto\\[2mm]}
+{\normalsize $^{\dagger}${\itshape Corresponding author:} \url{riccardo.omenti2@unibo.it}}\\
+
+\vspace{1.0cm}
+{\bfseries Abstract \\[5mm]}
+\onehalfspacing
+{\normalsize \justify Accurate subnational fertility estimates are crucial for shaping policy decisions across diverse sectors, including education, health care, and social welfare. One of the major challenges in producing these estimates is the presence of small populations, in which information about birth counts stratified by the age of the parent at the birth of the child may be lacking or inadequate. In this research paper, we describe a Bayesian model tailored to estimate the period Total Fertility Rates (TFR) for both men and women at a subnational level. Building on previous work by \citet{schmertmann2019bayesian}, the model utilizes population counts from age-sex pyramids and models age-specific mortality and fertility patterns allowing for uncertainty. We present a real data application focusing on fertility estimation in US counties for the historical period $1982-2019$. Preliminary results reveal distinctive fertility trajectories for men and women across different US counties. Furthermore, the proposed model exhibits significant potential for the examination of  male and female fertility behaviors across diverse regions and time frames in multiple countries.  \par 
+\vspace{0.5cm}	
+\noindent \textbf{Keywords:} $\;\cdot\;$Bayesian Methods$\;\cdot\;$Small-area Estimation$\;\cdot\;$Male Fertility$\;\cdot\;$\\Female Fertility$\;\cdot\;$Spatial Modelling}}
+
+\newpage
+
+% --------------------------------------------
+\section{Introduction}
+Precise subnational fertility estimates represent an essential tool for analyzing shifts in fertility patterns within a country. Reliable subnational fertility estimates help researchers to identify compositional and contextual factors influencing fertility behaviors at a local level.\\
+In this research paper, we emphasize the importance of
+examining not only women's fertility at a subnational level but also men's. While women's fertility has been well-documented globally, men's fertility tend to be neglected due to a significant lack of high quality information (\cite{coleman1995male}). This bias mirrors the focus on women's fertility in data collection efforts. Collecting data on women's fertility behavior is comparatively easier due to a more precise definition of the childbearing age interval and superior information quality in surveys (\cite{greene2000absent}). Nonetheless, 
+confining fertility studies exclusively to women lead researchers to neglect the distinctive aspects associated with men's fertility behaviors (\cite{schoumaker2019male}). Previous studies (\cite{dudel2016estimating};\cite{ratcliffe2000separate};\cite{tragaki2014male}) have revealed significant differences in male and female fertility age patterns. Men have been found to have a broader reproductive age span, displaying age-specific fertility rates that are lower at younger ages and higher at older ages (\cite{schoumaker2017across}). Furthermore, the literature reports substantial heterogeneity in the disparities  between male and female TFRs. In low fertility settings, female fertility has been found to be slightly higher than that of men (\cite{dudel2016estimating}). Conversely, in high fertility societies research has  demonstrated notably higher fertility rates among men than among women (\cite{tragaki2014male}). While variations in male and female total and age-specific fertility rates have been extensively examined  at a national level (see \cite{schoumaker2019male}), less attention has been devoted to the evaluation of male and female fertility at a subnational level. 
+% cite Henrick paper here
+
+Previous research works by \cite{schoumaker2019male} and by \cite{dudel2016estimating} proposed a methodological framework to calculate indicators of male age-specific and total fertility rates  at a national level exploiting survey data. \\
+This research paper aims to propose a model for estimating the period Total Fertility Rates (TFR) across multiple geographical areas characterized by disparate age-sex population structures. Specifically, our modelling approach builds upon the framework proposed by \cite{schmertmann2019bayesian}. This model enables to estimate period TFRs using minimal input data, namely the number of children aged $0-4$ and the number of women in the reproductive age interval $15-49$, and does not require the knowledge of the number of births disaggragated by maternal age classes. Hence, we do not need to resort to birth registration systems.
+Whereas the model by \cite{schmertmann2019bayesian} focuses solely on the estimation of female Total Fertility Rates, our objective is to expand this modelling framework to the estimation of both male and female fertility at a subnational level.  To the best of our knowledge, this research paper represents the first attempt to develop a model for estimating male Total Fertility Rates at a subnational level. Our model relies on a Bayesian hierarchical structure which enables to incorporate prior information about standard mortality schedules and common age-specific fertility patterns. In addition, it allows to build uncertainty intervals around TFR estimates. For this reason, our modelling approach helps to inform fertility patterns in smaller geographical areas, in which the uncertainty around the data is higher. A Bayesian hierarchical approach has been implemented by \cite{vsevvcikova2018probabilistic} for predicting female TFRs across multiple subnational regions. The former model builds upon the Bayesian method developed by the United Nations to predict national TFRs (see \cite{alkema2011probabilistic}) and is informed by standard fertility transition theory.  Our modelling approach estimates subnational TFRs for both men and women using limited input data coupled with demographic knowledge about common mortality schedules and age-specific fertility patterns.\\
+The forthcoming sections of this research paper will be structured around three main sections, namely Method section,
+Data Application section, and Concluding Remarks and Future Developments section. The Method section will provide a detailed description of our proposed model. The Data Application section will illustrate an empirical application of the proposed Bayesian model using population counts from US counties. The Preliminary Results and Future Developments section will offer some preliminary insights, along with directions for future developments.
+\newpage
+\section{Method}
+
+\subsection{Model Setup}
+
+Let $C_{a,t}$ be the observed number of children in area $a$ at time $t$. We assume that it can be modelled as a Poisson distribution:
+\begin{equation}\label{eq:poisson_dist}
+    C\dn_{a,t}|K\dn_{x,a,t}^{s}\sim \text{Pois} \bigg(\sum\limits_{x=15}^{\omega^s}K\dn_{x,a,t}^{s}E\dn_{x,a,t}^{s}\bigg)
+\end{equation}
+
+where $K_{x,a,t}^{s}$ is the expected number of children per individual of sex $s$ in the age group $x$ in area $a$ at time $t$, $E_{x,a,t}^{s}$ indicates the observed number of individuals of sex $s$ in the age group $x$ in area $a$ at time $t$, $\omega^s$ is the last reproductive age group for individuals of sex $s$. The latter is assumed to be $45-49$ for women and $55-59$ for men. In addition, throughout this paper, we will considered demographic quantities calculated for five-year age groups. \\
+By harnessing standard approximations from cohort-component projection methods (see \cite{keyfitz2005applied} for the mathematical details), we can define $K_{x,a,t}^{s}$ as follows.
+
+\begin{equation}\label{eq:expected_child}
+    K\dn_{x,a,t}^{s} = \bigg[\frac{L\dn_{x-5,a,t}^{s}}{L\dn_{x,a,t}^{s}}\cdot F\dn_{x-5,a,t}^{s} + F\dn_{x,a,t}^{s}\bigg]\cdot\frac{L\dn_{0,a,t}}{2}
+\end{equation}
+where $L_{x,a,t}^s$ denotes the expected person-years lived by individuals of sex $s$ in age group $x$ in area $a$ at time $t$. $L_{0,a,t}$ denotes the person-years lived by individuals in the age group $0-4$ in area $a$ at time $t$. $F_{x,a,t}^s$ denotes the expected fertility experienced by individuals of sex $s$ in the age interval $[x,x+5)$ in area $a$ at time $t$. We set
+$F_{x,a,t}^s$  to be zero outside the interval $[15,60)$ for men and outside the interval $[15,50)$ for women.\\
+Following \cite{hauer2020population}, we can rearrange equation \ref{eq:expected_child}, which can be rewritten as
+\begin{equation}\label{eq:expected_children_transform}
+    \begin{aligned}
+     K\dn_{x,t,c}^s & = TFR            \dn_{a,t}^s\cdot\frac{L\dn_{0,a,t}}{5}\cdot\frac{1}{2}\bigg[\frac{L\dn_{x-5,a,t}^s}{L\dn_{x,a,t}^{s}}\cdot \phi\dn_{x-5,a,t}^s + \phi_{x,a,t}^s\bigg] \\
+     & = TFR\dn_{a,t}^s\cdot\frac{L\dn_{0,a,t}}{5}\cdot p\dn_{x,a,t}^s
+    \end{aligned}
+\end{equation}
+
+where $\phi\dn_{x,a,t}^s = \frac{5\cdot F\dn_{x,a,t}^s}{TFR\dn_{a,t}^s}$ is the fraction of life time fertility occurring to individuals of sex $s$ in the age group $x$ if they are subject to the age-specific fertility rates observed in area $a$ at time $t$ throughout their reproductive ages. $\frac{L_{0,a,t}}{5}$ denotes the expected fraction of still alive among children aged $0-4$ in area $a$ at time $t$. $TFR_{a,t}^s$ is the period Total Fertility Rates experienced by either men or women in area $a$ at time $t$. This demographic measure can be interpreted as the expected number of children per man (woman) in area $a$ at time $t$ if he (she) is subject to the current period age-specific fertility rates throughout his (her) reproductive ages. $p\dn_{x,a,t}^s$ can be defined as an average of the life-time fertility experienced by either men or women in the age groups $x$ and $x-5$. Note that we are assuming that fertility does not begin until age $15$; hence, we set $\phi_{10,a,t}^s=0$. \\
+Equation \ref{eq:expected_children_transform} decomposes the expected number children per man (woman) in age group $x$ in area $a$ at time $t$ as a product of three multiplicative factors. The first two factors, i.e., $TFR_{a,t}^s$ and $\frac{L_{0,a,t}}{5}$, remain constant across the reproductive age groups, while the third factor $p\dn_{x,a,t}^s$ varies with age.\\
+Our proposed Bayesian model \ref{eq:expected_children_transform} incorporates demographic knowledge and uncertainty about demographic quantities by placing models and priors on mortality and fertility parameters in equation \ref{eq:expected_child}.
+
+\subsection{Model for Age-specific Fertility}
+
+To incorporate prior knowledge about age fertility schedules, we model the share of life time fertility in a age group $x$ on the log scale as
+
+\begin{equation}\label{eq:gamma}
+\begin{aligned}
+   \gamma\dn_{x,a,t}^s = m\dn_{x}^{s} + y\dn_{1,x}^{s}\beta\dn_{1,a,t}^{s}+y\dn_{2,x}^{s}\beta\dn_{2,a,t}^{s}+\nu\dn_{a}^{s}+\delta\dn_t^{s}+\tau_{a,t}^{s}
+\end{aligned}
+\end{equation}
+
+
+where $\gamma_{x,a,t}^s=\log{\bigg(\frac{\phi\dn_{x,a,t
+}^s}{\phi\dn_{15,a,t}^s}\bigg)}$ is an index defined as the log transformation of the ratio of the share of life time fertility in age group $x$ to the share of life time fertility in age group $15$. The transformation of $\phi\dn_{x,a,t
+}^s$ ensures that $\gamma\dn_{x,a,t}^s$ on the right hand-side of equation \ref{eq:gamma} can assume both positive and negative values.  \\
+
+$\boldsymbol{m}\dn^{s}$, $\boldsymbol{y}\dn_{1}^s$ and  
+$\boldsymbol{y}\dn_{2}^s$ are components derived from a set of standard age-specific fertility curves. In particular, $\boldsymbol{m}\dn^{s}$ is a vector containing the age-specific means of the log-transformed fertility schedules ($\gamma\dn_{x,a,t}^s$), while $\boldsymbol{y}\dn_{1}^s$ and $\boldsymbol{y}\dn_{2}^s$ are the first and second left-singular vectors which are obtained via a Singular Value Decomposition on the matrix $\boldsymbol{Y}\dn^s$ whose columns are log-transformed male (female) age-specific fertility schedules.\\
+For example, in our application to US counties we employ the US national age-specific female fertility curves for the historical period $1933-2021$ retrieved from the Human Fertility Database (\cite{jasilioniene2015methods}). 
+US age-specific male fertility schedules are derived from the Human Fertility Collection (\cite{grigorieva2015methods}) and cover the historical period $1969-2015$.\\
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=18cm]{Plot_PCAs_USA.pdf}
+    \caption{The figure provides an example of the Principal Component Analysis applied to logged U.S. age- and sex-specific fertility proportions ($\gamma_{x,a,t}^s$). The first plot illustrates the average logged fertility rates proportions across the distinct reproductive age classes by sex. The second and third plots display the values of the first ($\boldsymbol{y}\dn_1^s$) and second ($\boldsymbol{y}\dn_2^s$) left-singular vectors of the matrix ($\boldsymbol{Y}\dn^{s}$) separately for men and women.}
+    \label{fig:fig-gamma}
+\end{figure}
+
+
+The mean $\boldsymbol{m}^s$ describes the overall age-specific fertility curve. As expected, both men's and women's age-specific fertility patterns increase up to the age $30-34$ and then start to taper off. The decrease is substantially faster for women compared to men due the narrower female reproductive age span. For both men and women, the first principal component seems to allow for the postponement of the mean age at childbearing as its components are strictly increasing for both men and women starting from the age class $25-29$. On the other hand, the second principal component 
+enables higher fertility levels in the reproductive age classes $30-34$ for women and $35-39$ for men.\\
+$\beta\dn_{1,a,t}^s$ and $\beta\dn_{2,a,t}^s$ are defined as shape parameters drawn independently  from a standard normal distribution for each combination of area $a$, sex $s$ and time $t$.
+
+
+\begin{equation}\label{dist:coef_dist}
+    \beta\dn_{p,a,t}^s \sim \mathcal{N}(0,1)
+\end{equation}
+
+The parameters $\nu\dn_{a}^{s}$ controls the spatial autocorrelation among neighboring counties. These spatial effects are modelled via a conditionally autoregressive process \citep{besag1995conditional}.
+
+\begin{equation}\label{dist:coef_dist}
+    \nu\dn_{a}^{s} | \nu\dn_{b}^{s} \sim \mathcal{N}\bigg(\frac{1}{n\dn_{\delta_a}}\cdot\sum_{b \in \delta_a}w\dn_{a,b}\nu\dn_{a}^{s},n_{\delta_a}\lambda_{\nu}^{s}\bigg)
+\end{equation}
+
+where $w\dn_{a,b}$ is a weight being equal to 1 if county $b$ is a neighbor of county $a$ or 0 otherwise. $\delta_a$ indicates the set of neighbors for county a. $n_{\delta_a}$ denotes the number of neighbors of county $a$. $\lambda_{\nu}^{s}$ is the precision of the spatial effect $\nu\dn_{a}^{s}$. Following the suggestions by \cite{knorr2000bayesian}, we assign to $\lambda_{\nu}^{s}$ a gamma with parameters equal to 2 and 0.01. Namely,
+\begin{equation}
+    \lambda_{\nu}^{s} \sim \Gamma(2,0.01)
+\end{equation}
+
+The parameter $\delta\dn_t^{s}$ accounts for the temporal dependence of age-specific fertility patterns between consecutive years. This temporal effect is modelled via a first-order random walk. Specifically, this allows the observed temporal effect for a given year to depend on that of the previous year. 
+
+
+
+\begin{equation}
+    \delta\dn_t^{s}\sim\mathcal{N}(\delta\dn_{t-1}^{s},\sigma^2\dn_{\delta})
+\end{equation}
+
+The parameter $\epsilon_{a,t}^{s}$ captures the residual spatio-autocorrelation that is not accounted by the other spatial and temporal effects. It is assigned a normal distribution with zero mean.
+\begin{equation}
+    \epsilon_{a,t}^{s}\sim\mathcal{N}(\delta\dn_{t-1}^{s},\sigma^2\dn_{\epsilon})
+\end{equation}
+
+The standard deviation parameters $\sigma\dn_{\delta}$  and $\sigma\dn_{\epsilon}$ are assigned to a half-normal distribution.
+
+
+
+\begin{equation}
+    \sigma\dn_{\delta} \sim \mathcal{N}\dn^{+}(0,1)
+\end{equation}
+\begin{equation}
+    \sigma\dn_{\epsilon} \sim\mathcal{N}\dn^{+}(0,1)
+\end{equation}
+
+
+
+By simulating multiple trajectories for the age-specific proportions of life-time fertility (see figure \ref{fig:fig-phi}), we are able to capture a wide variety of age-specific fertility patterns. In order to obtain the trajectories in figure \ref{fig:fig-phi}, we generated values for the coefficients $\beta\dn_{1,a,t}^s$ and $\beta\dn_{2,a,t}^s$  from the standard normal distribution and employed the simulated values of the parameters to obtain numerical values for $\gamma\dn_{x,a,t}^s$. The simulated numerical values for  $\phi\dn_{x,a,t}^s$ can be obtained by applying the following transformation
+\begin{equation}
+    \phi\dn_{x,a,t}^s = \frac{\exp{(\gamma\dn_{x,a,t}^s)}}{\sum\limits_{x=15}^{\omega^s}\exp{(\gamma\dn_{x,a,t}^s)}}
+\end{equation}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=14cm]{Fertility_trajectories_US.pdf}
+    \caption{The figure illustrates $50$ possible patterns for the age-specific fertility proportions ($\phi\dn_{x,a,t}^s$) for both women and men.}
+    \label{fig:fig-phi}
+\end{figure}
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection*{Priors on Total Fertility Rates}
+
+The Total fertility rate $TFR\dn_{t,a}^{s}$ from equation \ref{eq:expected_children_transform}  is modelled through a normal distribution, whose mean is assumed to be equal to the national Total Fertility Rate observed at time $t$ ($TFR\dn_{t}^{nat,s}$) for either men or women.
+
+\begin{equation}
+  TFR\dn_{t,a}^{s} \sim \mathcal{N}(TFR\dn_{t}^{state,s},\sigma\dn_{TFR_{t,a}^s}^{2})  
+\end{equation}
+
+
+The standard deviation parameter $\sigma_{TFR\dn_{t,a}^s}$ is assigned a non-informative prior. In practice, we assign to such parameter a half-normal distribution with mean equal to $0$ and variance equal to $1$.
+
+$$\sigma\dn_{TFR_{t,a}^s}\sim 
+\mathcal{N}^{+}(0,1)$$
+
+The practical implication of centering the prior distribution of $TFR\dn_{t,a}^{s}$ to the state value  $TFR\dn_{t}^{nat,s}$ is to shrink counties with a small population towards the national average. In this manner, fertility levels in small counties are partially informed by the national fertility level. On the contrary, fertility levels in larger counties are primarily determined by their population counts.
+
+
+\subsection{Priors on Mortality Parameters}
+\cite{schmertmann2019bayesian} 
+modelled child and adult mortality with the log-quadratic mortality model by \cite{wilmoth2012flexible}. Without delving into technical details, they established prior distributions for the two parameters of the log-quadratic model by \cite{wilmoth2012flexible} and recovered the age-specific Person-Years using standard life table relationships. \\
+Our proposed model incorporates information about child and adult mortality by placing a prior probability distribution directly on the Person-Years parameters ($L\dn_{0,a,t}$ and $L\dn_{x,a,t}^s$) of equation \ref{eq:expected_children_transform}. Specifically, we can take advantage of the availability of US subnational life table estimates. In our data example, we used county-specific life tables for the historical period $1982-2019$ from the US Mortality Database (visit website \href{https://usa.mortality.org/}{usa.mortality.org} for downloading the data and
+see \cite{alexander2017flexible}
+for the methodological details). However, we acknowledge that the direct modelling of the Person-Years is feasible provided that subnational mortality life tables are available for the country of interest. In case we lack detailed subregional mortality data, we can resort to other mortality models such as the log-quadratic model that only requires the knowledge of child mortality.\\
+Operationally, in order to include the uncertainty associated to the subnational Person-Years estimates in \ref{eq:expected_children_transform}, we assume that
+the Person-Years $L\dn_{x,a,t}^s$ for individuals of sex $s$ in an age group $x$ in area $a$ at time $t$ are normally distributed with a mean equal to the corresponding Person-Years estimate for the age group $x$ from the subnational life table data referring to sex $s$, area $a$ and, time $t$. The variance is calculated through empirical simulations.
+
+
+\begin{equation}
+     \Tilde{L}\dn_{0,a,t} &\sim \mathcal{N}\Bigg(\hat{L}\dn_{0,a,t},\hat{\sigma}\dn_{\hat{L}_{0,a,t}}^2\Bigg)
+\end{equation}
+
+
+\begin{equation}
+     \Tilde{L}\dn_{x,a,t}^s &\sim \mathcal{N}\Bigg(\hat{L}\dn_{x,a,t}^s,\hat{\sigma}\dn_{\hat{L}_{x,a,t}^s}^2}\Bigg)
+\end{equation}
+
+where $\hat{L}\dn_{0,a,t}$ indicates the estimated Person-Years for the age-group $0-4$ from a period life table constructed using mortality rates observed in area $a$ at time $t$. $\hat{\sigma}\dn_{\hat{L}_{0,a,t}}^{2}$ is the corresponding variance calculated by means of simulations. This parameter is included to incorporate information about child mortality. Similarly, $\hat{L}\dn_{x,a,t}^s$ denotes the estimated sex-specific Person-Years for the age classes $x=10,15,\dots,45$ for women and $x=10,15,\dots,55$ for men. Such estimates are obtained from a sex-specific subnational life table referring to area $a$ and time $t$.  $\hat{\sigma}\dn_{\hat{L}_{x,a,t}^s}^2$ is the corresponding variance of the estimates. \\~\\
+In our US example, we use the estimates of the variances of the subnational death probabilities $\hat{q}\dn_{x,a,t}^s$ to estimate the variances of the subnational Person-Years estimates. Specifically, for each combination of age group $x$, area $a$, time $t$ and sex $s$, we transform the reported death probability estimates ($\hat{q}\dn_{x,a,t}^s$) in the logit scale $\text{logit}(\hat{q}_{x,a,t}^s)$ and simulate the transformed death probabilities from a normal distribution centered around the subnational estimate on the logit scale reported in the life table from the US Mortality Database. We draw a random sample of $J$ logit-transformed death probabilities
+
+\begin{equation}
+    \text{logit}(q\dn_{0,a,t})^{(j)}\sim \mathcal{N}\Bigg(\text{logit}(\hat{q}\dn_{0,a,t}),     \bigg[\frac{\hat{\sigma}\dn_{q_{0,a,t}}}{\hat{q}\dn_{0,a,t}\cdot(1-\hat{q}\dn_{0,a,t})}\bigg]^2\Bigg) \quad \text{with} \quad j=1,\dots,J
+\end{equation}
+
+\begin{equation}
+    \text{logit}(q\dn_{x,a,t}^s)^{(j)}\sim \mathcal{N}\Bigg(\text{logit}(\hat{q}\dn_{x,a,t}^s),     \bigg[\frac{\hat{\sigma}\dn_{q_{x,a,t}^s}}{\hat{q}\dn_{x,a,t}^s\cdot(1-\hat{q}\dn_{x,a,t}^s)}\bigg]^2\Bigg) \quad \text{with} \quad j=1,\dots,J
+\end{equation}
+
+
+where $J$ denotes the number of simulated probabilities from the statistical distribution, $\text{logit}(q\dn_{x,a,t}^s)^{j}$ indicates the $j-th$ simulated value in the random sample and $\bigg[\frac{\hat{\sigma}\dn_{q_{x,a,t}^s}}{\hat{q}\dn_{x,a,t}^s\cdot(1-\hat{q}\dn_{x,a,t}^s)}\bigg]^2$ is the variance of $\text{logit}(\hat{q}\dn_{x,a,t}^s)$ calculated using the Delta Method (see \cite{van2000asymptotic} for details). The quantity $\hat{\sigma}\dn_{q_{x,a,t}^s}^2$ indicates the variance of the subnational death probability estimates from US mortality database. An identical notation is employed for the subnational death probability for children aged $0-4$ ($q\dn_{0,a,t}$). \\
+Afterwards, we transform the previous simulated values into the original scale. From the simulated samples of death probabilities by age group $x$, time $t$, county $a$ and sex $s$\\
+\begin{equation}
+    \begin{aligned}
+q\dn_{0,a,t}^{(1)},\dots,q\dn_{0,a,t}^{(j)},\dots,q\dn_{0,a,t}^{(J)}\\
+q\dn_{x,a,t}^{s(1)},\dots,q\dn_{x,a,t}^{s(j)},\dots,q\dn_{x,a,t}^{s(J)} 
+\end{aligned}
+\end{equation}
+we employ standard life table relationships to obtain samples of the simulated Person-Years by age group $x$, sex $s$, area $a$ and time $t$.
+
+\begin{equation}
+    \begin{align}
+\Tilde{L}   \dn_{0,a,t}^{(1)},\dots,\Tilde{L}\dn_{0,a,t}^{(j)},\dots,\Tilde{L}\dn_{0,a,t}^{(J)}\\
+\Tilde{L}\dn_{x,a,t}^{s(1)},\dots,\Tilde{L} \dn_{x,a,t}^{s(j)},\dots,\Tilde{L}\dn_{x,a,t}^{s(J)}
+    \end{align}
+\end{equation}
+
+In order to estimate the uncertainty around the Person-Years estimates, we calculate the empirical variance of the Person-Years values for each combination of time $t$, sex $s$, age group $x$ and area $a$. Hence, $\hat{\sigma}\dn_{\hat{L}_{0,a,t}}^2}$ and $\hat{\sigma}\dn_{\hat{L}_{x,a,t}^s}^2}$ are estimated as
+
+\begin{equation}
+\hat{\sigma}\dn_{\hat{L}\dn_{0,a,t}}^2} = \frac{\sum\limits_{j=1}^{J}\bigg(\Tilde{L}   \dn_{0,a,t}^{(j)}-\bar{\Tilde{L}}\dn_{0,a,t}\bigg)\dn^2}{J}
+\end{equation}
+
+
+\begin{equation}
+\hat{\sigma}\dn_{\hat{L}_{x,a,t}^s}^2} &= \frac{\sum\limits_{j=1}^{J}\bigg(\Tilde{L}\dn_{x,a,t}^{s(j)}-\bar{\Tilde{L}}\dn_{x,a,t}^s\bigg)\dn^2}{J}
+\end{equation}
+
+where $\bar{\Tilde{L}}\dn_{0,a,t}=\frac{\sum\limits_{j=1}^{J}\Tilde{L}\dn_{0,a,t}^{(j)}}{J}$ and $\bar{\Tilde{L}}\dn_{x,a,t}^s=\frac{\sum\limits_{j=1}^{J}\Tilde{L}\dn_{x,a,t}^{s(j)}}{J}$ are the empirical averages of the simulated Person-Years estimates.
+\\~\\
+For our U.S. example, we simulate $J=1,000$ values for the Person-Years for each combination of age group $x$, sex $s$, county $a$ and time $t$. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=14cm]{Lx_plot.pdf}
+    \caption{$J=50$ simulated Person-Years trajectories for Calaveras County in California in year $2000$. Simulations are reported for the whole population of the county and by sex.}
+    \label{fig:Lx}
+\end{figure}
+
+In figure \ref{fig:Lx}, we show $50$ simulated Person-Years estimates for Calaveras County in California in year $2000$ by age group $x$ and sex $s$. Given that this county is characterized by a relatively small population (roughly $46,000$ in 2019), we observe some variations in the simulated Person-Years trajectories. Counties with high population sizes present almost no variation in the simulated Person-Years trajectories. As a consequence, the uncertainty around the Person-Year estimates from these counties will be very tiny. 
+
+\subsection{Model summary}
+
+The following set of equations summarizes the whole model set up. The number of children aged $0-4$ are assumed to be Poisson-distributed (equation \ref{eq:pois}). The fertility and mortality parameters that govern the Poisson-process (equation \ref{eq:exp}) are specified by imposing a hierarchical structure. Preliminary information about the overall fertility level is included by placing a probability distribution on the parameter $TFR\dn_{t,a}^{s}$ (equation \ref{eq:TFR}) and on its standard deviation  $\sigma\dn_{TFR_{t,a}^s}$(equation \ref{eq:sigma}). Prior knowledge about the age-specific fertility patterns is incorporated by specifying model \ref{model} and a probability distribution on the parameters $\beta\dn_{1,a,t}^s$ and $\beta\dn_{2,a,t}^s$ (\ref{beta}). Finally, we include prior knowledge about child and adult mortality by placing a prior probability distributions directly on the Person-Years parameters (\ref{person-years-child} and \ref{person-years-adult})
+
+
+\begin{equation}\label{eq:pois}
+    C\dn_{a,t}|K\dn_{x,a,t}^s \sim \text{Pois}\Bigg(\sum\limits_{x=15}^{\omega^s}K\dn_{x,a,t}^sE\dn_{x,a,t}^s\Bigg)
+\end{equation}
+\begin{equation}\label{eq:exp}
+K\dn_{x,a,t}^s=TFR\dn_{a,t}^s\cdot\frac{L\dn_{0,a,t}}{5}\cdot\frac{1}{2}\bigg[\frac{L\dn_{x-5,a,t}^s}{L\dn_{x,a,t}^s}\cdot \phi\dn_{x-5,a,t}^s + \phi\dn_{x,a,t}^s\bigg]
+\end{equation}
+
+
+
+
+\begin{equation}\label{model}
+\begin{align}
+    \boldsymbol{\gamma}\dn_{a,t}^s = \boldsymbol{m}^s+\boldsymbol{y}\dn_{1}^s\cdot\beta\dn_{1,a,t}^s+ \boldsymbol{y}\dn_{2}^s\cdot\beta\dn_{2,a,t}^s\\
+    \boldsymbol{\gamma}\dn_{a,t}^s = [\gamma\dn_{15,a,t}^s,\dots,\gamma\dn_{\omega^s,a,t}^s]
+\end{align}
+\end{equation}
+
+\begin{equation}
+    \phi\dn_{x,a,t}^s = \frac{\exp{(\gamma\dn_{x,a,t}^s)}}{\sum\limits_{x=15}^{\omega^s}\exp{(\gamma\dn_{x,a,t}^s)}}
+\end{equation}
+
+\begin{equation}\label{beta}
+    \beta\dn_{1,a,t}^s,\beta\dn_{2,a,t}^s \sim \mathcal{N}(0,1)
+\end{equation}
+
+\begin{equation}\label{eq:TFR}
+   TFR\dn_{t,a}^{s} \sim \mathcal{N}(TFR\dn_{t}^{nat,s},\sigma\dn_{TFR_{t,a}^s}^{2})
+\end{equation}
+\begin{equation}\label{eq:sigma}
+    \sigma\dn_{TFR_{t,a}^s} \sim \mathcal{N}^{+}(0,1)
+\end{equation}
+
+\begin{equation}\label{person-years-child}
+    \Tilde{L}\dn_{0,a,t}&\sim \mathcal{N}\Bigg(\hat{L}\dn_{0,a,t},\hat{\sigma}\dn_{\hat{L}_{0,a,t}}^2\Bigg)
+\end{equation}
+
+\begin{equation}\label{person-years-adult}
+      \Tilde{L}\dn_{x,a,t}^s &\sim \mathcal{N}\Bigg(\hat{L}\dn_{x,a,t}^s,\hat{\sigma}\dn_{\hat{L}_{x,a,t}^s}^2}\Bigg)
+\end{equation}
+
+The subscript $s$ refers to sex, the subscript $t$ refers to time and the subscript $a$ denotes the subregion. The subscript $x$ denotes the age with $\omega^s$ being the last reproductive age group. $\omega^s$ is set to be $45-49$ for women and $55-59$ for men.
+
+\subsection{Model implementation}
+
+Our final goal is to draw sample from the posterior distribution of the $TFR\dn_{a,t}^s$ in an area $a$ at time $t$ conditional on the observed number of children aged 0-4 $C\dn_{a,t}$ and the counts of men (women) $E\dn_{15,a,t}^s,\dots,E\dn_{\omega^s,a,t}^s$. Note that we do not place any probability distribution on the number of exposed men and women.  \\
+If we let $\boldsymbol{\theta}\dn_{t,a}^s=(TFR\dn_{a,t}^s,\sigma\dn_{TFR_{t,a}^s},\boldsymbol{\beta}\dn_{a,t}^s,\Tilde{L}\dn_{0,a,t},\boldsymbol{\Tilde{L}}\dn_{a,t}^s)$ be a vector containing the model parameters with $\boldsymbol{\Tilde{L}}\dn_{a,t}^s = [\Tilde{L}\dn_{15,a,t}^s,\dots,\Tilde{L}\dn_{\omega^s,a,t}^s]$ and $\boldsymbol{\beta}\dn_{a,t}^s = [\beta\dn_{1,a,t}^s,\beta\dn_{2,a,t}^s]$, the posterior distribution for the model parameters conditional on the observed data is given by
+
+\begin{equation}\label{eq:full-post}
+      \mathcal{P}(\boldsymbol{\theta}\dn_{t,a}^s|C\dn_{a,t},\boldsymbol{E}\dn_{a,t}^s) &\propto  \mathcal{L}(C\dn_{a,t}|\boldsymbol{\theta}\dn_{t,a}^s)\cdot f_{TFR}(TFR\dn_{a,t}^s)\cdot f_{\sigma}(\sigma\dn_{TFR_{t,a}^s})\cdot\prod\limits_{i=1}^{2}f\dn_{\beta}(\beta\dn_{i,a,t}^s)\cdot f\dn_{L_0}(\Tilde{L}\dn_{0,a,t})\cdot \prod\limits_{j=1}^{\omega^s}f\dn_{L^s}(\Tilde{L}\dn_{j,a,t}^s)  \\
+\end{equation}
+
+where $\mathcal{L}$ refers to the likelihood of the Poisson  and the functions $f$ denote the prior densities for the unknown parameters.
+
+The marginal posterior for $TFR\dn_{a,t}^s$ is obtained by integration. 
+
+\begin{equation}\label{eq:marginal-post}
+\begin{align}
+    \mathcal{P}(TFR\dn_{a,t}^s|C\dn_{a,t}) = \int \mathcal{P}(\boldsymbol{\theta}\dn_{t,a}^s|C\dn_{a,t},\boldsymbol{E}\dn_{a,t}^s) d\sigma\dn_{TFR_{t,a}^s}d\boldsymbol{\beta}\dn_{a,t}^sd\Tilde{L}\dn_{0,a,t}d\boldsymbol{\Tilde{L}}\dn_{a,t}^s
+\end{align}
+\end{equation}
+
+Operationally, posterior samples were obtained using Markov Chain Monte Carlo (MCMC) algorithm implemented in Stan by means of the package \textit{rstan}  available in the Statistical Software R (see \cite{carpenter2017stan} for details). 
+
+\section{Data Application}
+\subsection{Application to US counties}
+We applied our proposed model to estimate period TFRs by US counties for the historical period $1982-2019$. We used population data from the US censuses (downloaded from the website \href{https://www.census.gov/en.html}{www.census.gov/en.html}). National $TFR$ values were retrieved from the Human Fertility Database for women and  from the Human Fertility Collection for men. 
+$1,000$ simulations were carried out for the estimation of the variances of the Person-Years. \\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=18cm]{US_fert.pdf}
+    \caption{Times series of men's and women's period TFR estimates for six U.S. counties across the period $1982-2019$. $90\%$ credible intervals are also provided. The dotted line represents the replacement fertility level of $2.1$.}
+    \label{fig:fert-estimates}
+\end{figure}
+Figure \ref{fig:fert-estimates} displays TFR estimates for six US counties characterized by distinct age-sex population structures and from states exhibiting different fertility levels for the period $1982-2019$. 
+The top two graphs show the TFRs for two rural counties with small population sizes (less than $10,000$ in 2019), one in Utah and one in South Dakota. In the Utah county, we observe that as the TFR declines for both the men and women towards the replacement value of $2.1$, their fertility levels seem to overlap. Conversely, in the South Dakota county the TFR remains well above $3$, the TFR of men surpasses that of women for the whole historical period. The middle two graphs show the results for two counties with TFRs close to the replacement levels, namely Los Angeles county in California and Colbert County in Alabama. The former does not display significant differences between men's and women's fertility. On the contrary, the latter shows a convergence of the fertility behaviors of men and women. Nonetheless, up to the early 2000s, this county clearly display higher fertility levels among women than among men. The third row display the results for two counties characterized by low fertility levels, New York City county in New York and Middlesex County in Massachusetts. New York City county presents no significant differences between men and women across time and fertility levels below $1.5$. Note that in this county we may underestimate the TFRs of both man and women as many individuals in the age range $20-30$ may live New York City for working reasons and may have their own family elsewhere. Middlesex County is characterized by low fertility levels throughout the historical period in examination and does not display any noteworthy differences between men and women.
+
+\section{Discussion}
+Building on previous work by \cite{schmertmann2019bayesian}, we have proposed a Bayesian hierarchical model to estimate subregional TFRs for both men and women using minimal data from age-sex population pyramids. Our proposed model relies on standard age-specific fertility schedules, on national fertility levels as well as on subnational mortality estimates to capture the inherent uncertainty in the demographic parameters that govern the Poisson-process for modelling number of children. Age-specific fertility schedule are informed by characteristic age-specific fertility curves for both men and women. Preliminary knowledge on the TFR parameter is partially informed by the national TFR. The availability of detailed subregional mortality data for the US enables us to place a prior probability distribution directly on the Person-Years without the necessity to employ more sophisticated mortality models. The application of the proposed model to US counties  yielded distinctive fertility trajectories for men and women, prompting the need for further investigation. 
+\subsection{Future Developments}
+In the upcoming months, 
+we wish to refine our model so that it is flexible enough to allow the estimation of subnational TFR levels for multiple countries. This might involve employing different statistical models and priors for the fertility and mortality parameters as well as enlarging the male reproductive age span. Additionally,
+we recognize the importance of understanding the impact of the number of exposed men and women in the estimation of the TFR. In subregions experiencing high female or male migration, disparities between male and female TFRs may be biased. For this reason, we aim to examine the possible effect of migration on the TFR estimates of our proposed model.\\
+Overall, we argue that this research paper could provide significant contributions to the field of small-area fertility estimation. By estimating subnational fertility levels for both men and women in a wide variety of countries, we intend to shed new light on our understanding of subregional fertility trends in contemporary societies.
+
+%\newpage
+%\bibliographystyle{apalike}
+%\bibliography{bibliography.bib}
+% Create one population pyramids 
+\end{document}
